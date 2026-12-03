@@ -15,6 +15,9 @@ import { drawWorld, drawTitleArt } from './client/render';
 import { drawHud, hudTopInset, type HudLayout } from './client/hud';
 import { Screens, type ResultData, type ScreenApi, type ScreenName } from './client/screens';
 import * as store from './client/storage';
+import { GameAudio } from './client/audio';
+import { setButtonSound } from './client/screens';
+import tuning from './data/tuning.json';
 
 const canvas = document.getElementById('screen') as HTMLCanvasElement;
 const ui = document.getElementById('ui') as HTMLElement;
@@ -28,7 +31,11 @@ document.addEventListener('contextmenu', e => { if (!typing(e.target)) e.prevent
 const cam = new Camera();
 const fx = new Fx();
 const controls = new Controls(ui);
+const audio = new GameAudio();
+setButtonSound(() => audio.ui());
+let lastInput: Input = { steer: 0, throttle: 0, brake: 0, siren: false, fire: false };
 controls.setSettings(store.loadSettings());
+audio.setSettings({ sfx: controls.settings.sfx, music: controls.settings.music });
 
 let game: GameState | null = null;
 let showHowTo = false;
@@ -86,7 +93,7 @@ const screens = new Screens(ui, {
   pause() { if (screen() === 'shift') { paused = true; sync(); } },
   quit() { game = null; paused = false; hold = null; showHowTo = false; fx.reset(); sync(); },
   settings: () => controls.settings,
-  setSettings(s) { controls.setSettings(s); store.saveSettings(s); },
+  setSettings(s) { controls.setSettings(s); store.saveSettings(s); audio.setSettings({ sfx: s.sfx, music: s.music }); },
   interrogationTap() { if (game && game.phase === 'interrogation' && !hold) handle(interrogationTap(game)); },
   continuePatrol() { hold = null; sync(); },
   enterShop() { if (game) { handle(enterShop(game)); sync(); } },
@@ -114,6 +121,7 @@ function sync(): void {
 function handle(evs: GameEvent[]): void {
   if (!evs.length || !game) return;
   fx.handle(evs, game);
+  audio.handle(evs, game);
   for (const e of evs) {
     events.push(e);
     if (e.t === 'shiftEnd') store.write(game);
@@ -136,6 +144,7 @@ let botMem = bot.createMemory();
 function tick(): void {
   if (!game) return;
   const inp: Input = botOn ? bot.drive(game, botMem) : controls.read();
+  lastInput = inp;
   const evs = step(game, inp, TICK);
   handle(evs);
   fx.update(TICK, game);
@@ -164,6 +173,7 @@ function frame(t: number): void {
   }
   sync();
   draw();
+  audio.update(dt, game, screen(), lastInput.throttle, lastInput.steer, tuning.player.maxSpeed * (1 + (game?.upgrades.engine ?? 0) * tuning.player.upgradeMaxSpeedPerLevel));
 }
 
 function draw(): void {

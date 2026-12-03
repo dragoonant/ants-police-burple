@@ -38,7 +38,7 @@ tabletop-kb `rules.md` 1, 6, 8-13, 17, 19-24, 28, 29, 35 as is; 3d-game-generati
 | M1 | Engine and first playable: city, car, scrolling camera, litterbugs and speeders, siren pull-over, quota, shift clock, demerits, fuel, touch HUD, save/Continue | Playable on a phone from Pages; screenshot | done | 2026-12-02 |
 | M2 | Full shift loop: all offender types, traffic, pedestrians, donut shop, gas stations, speed shop, wanted criminals with mugshots, chase and interrogation, difficulty curve, fired at 9 demerits, report card | Ten shifts playable by the autopilot in the sim; Pages + Artifact build | done (sim: 1 of 5 careers reaches day 10, others end days 6-9) | 2026-12-02 |
 | M3 | Art through Flux Studio | Every stand-in replaced; side-by-side look check; Pages + Artifact build | done (grass stand-in kept by choice; look check in the browser only) | 2026-12-02 |
-| M4 | Audio through Audio Studio | Levelled takes on `sounds.html`; music states; dispatcher voice; Pages + Artifact build | | |
+| M4 | Audio through Audio Studio | Levelled takes on `sounds.html`; music states; dispatcher voice; Pages + Artifact build | done (not verified by ear) | 2026-12-02 |
 | M5 | Polish: phone frame budget at 390x844, settings, haptics, PWA install, KB entry | No hitch on a phone; docs current; Pages + Artifact build | | |
 
 ## 5. Out of scope for now

@@ -24,8 +24,12 @@ function h<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text?: strin
   for (const k of kids) if (k) e.append(k);
   return e;
 }
+/** Set by main: a click blip for every button. */
+export let onButton: () => void = () => {};
+export function setButtonSound(f: () => void): void { onButton = f; }
+
 function btn(label: string, onClick: () => void, cls = ''): HTMLButtonElement {
-  const b = h('button', `btn ${cls}`.trim(), label); b.type = 'button'; b.addEventListener('click', onClick); return b;
+  const b = h('button', `btn ${cls}`.trim(), label); b.type = 'button'; b.addEventListener('click', () => { onButton(); onClick(); }); return b;
 }
 const mmss = (s: number): string => { const t = Math.max(0, Math.round(s)); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
 
@@ -175,6 +179,12 @@ export class Screens {
     const seg2 = h('div', 'seg');
     for (const on of [true, false]) seg2.append(btn(on ? 'On' : 'Off', () => { this.api.setSettings({ ...this.api.settings(), autoGas: on }); this.rerender(); }, on === st.autoGas ? 'sel' : ''));
     c.append(h('div', 'setting', '', [h('span', '', 'Auto-gas'), seg2]));
+    const seg3 = h('div', 'seg');
+    for (const on of [true, false]) seg3.append(btn(on ? 'On' : 'Off', () => { this.api.setSettings({ ...this.api.settings(), sfx: on }); this.rerender(); }, on === st.sfx ? 'sel' : ''));
+    c.append(h('div', 'setting', '', [h('span', '', 'Sound'), seg3]));
+    const seg4 = h('div', 'seg');
+    for (const on of [true, false]) seg4.append(btn(on ? 'On' : 'Off', () => { this.api.setSettings({ ...this.api.settings(), music: on }); this.rerender(); }, on === st.music ? 'sel' : ''));
+    c.append(h('div', 'setting', '', [h('span', '', 'Music'), seg4]));
     c.append(btn('RESUME', () => this.api.resume(), 'primary'), btn('QUIT TO TITLE', () => this.api.quit()));
     return c;
   }

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROOKIE BEAT sound check</title>
+<style>
+  body { font: 15px/1.4 system-ui, sans-serif; margin: 0; padding: 16px; background: #10282c; color: #f4efe2; }
+  h1 { font-size: 20px; margin: 0 0 4px; } h2 { font-size: 15px; margin: 18px 0 6px; color: #ffb347; text-transform: uppercase; letter-spacing: 0.06em; }
+  p { margin: 0 0 10px; color: #c9d4d2; }
+  .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  button { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid #3f6b73; background: #1a3c43; color: #f4efe2; cursor: pointer; }
+  button:active { background: #2b5a63; }
+  .meter { display: inline-block; min-width: 64px; margin-left: 6px; color: #9fd7c2; font-variant-numeric: tabular-nums; }
+  small { color: #8fa3a1; }
+</style>
+</head>
+<body>
+<h1>ROOKIE BEAT sound check</h1>
+<p>Every generated take, levelled to -16 LUFS by ffmpeg loudnorm. Tap a button to play it; the number after it is the measured peak of that playback (0 to 1). Judged by ear only on the owner's side.</p>
+<div id="root">Loading audio/index.json…</div>
+<script>
+(async () => {
+  const idx = await fetch('./audio/index.json').then(r => r.json());
+  const root = document.getElementById('root'); root.textContent = '';
+  let ctx = null;
+  const fmt = document.createElement('audio').canPlayType('audio/mp4; codecs="mp4a.40.2"') ? 'm4a' : 'ogg';
+  const cache = new Map();
+  async function buf(url) { if (cache.has(url)) return cache.get(url); const b = await ctx.decodeAudioData(await (await fetch(url)).arrayBuffer()); cache.set(url, b); return b; }
+  function play(url, meterEl) {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    ctx.resume();
+    buf('./' + url).then(b => {
+      const src = ctx.createBufferSource(); src.buffer = b;
+      const an = ctx.createAnalyser(); an.fftSize = 2048;
+      src.connect(an); an.connect(ctx.destination); src.start();
+      let peak = 0; const data = new Float32Array(an.fftSize);
+      const t = setInterval(() => { an.getFloatTimeDomainData(data); for (const v of data) peak = Math.max(peak, Math.abs(v)); meterEl.textContent = peak.toFixed(2); }, 50);
+      src.onended = () => clearInterval(t);
+    });
+  }
+  function section(title, entries) {
+    const h = document.createElement('h2'); h.textContent = title; root.append(h);
+    for (const [name, e] of Object.entries(entries)) {
+      const row = document.createElement('div'); row.className = 'row';
+      const label = document.createElement('span'); label.textContent = name + (e.text ? ' — ' + e.text : ''); label.style.flexBasis = '100%';
+      row.append(label);
+      const takes = e.files ? e.files : [e];
+      takes.forEach((t, i) => {
+        const b = document.createElement('button'); b.textContent = takes.length > 1 ? 'take ' + i : 'play';
+        const m = document.createElement('span'); m.className = 'meter'; m.textContent = '–';
+        b.addEventListener('click', () => play(t[fmt], m));
+        b.append(m); row.append(b);
+      });
+      root.append(row);
+    }
+  }
+  section('Effects', idx.sfx); section('Music', idx.music); section('Dispatcher', idx.voice);
+  const s = document.createElement('p'); s.innerHTML = '<small>Format: ' + fmt + '</small>'; root.append(s);
+})();
+</script>
+</body>
+</html>

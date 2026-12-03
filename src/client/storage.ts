@@ -48,11 +48,11 @@ export function isBlocked(): boolean { return blocked; }
 
 const SETTINGS_KEY = 'apb-settings';
 export function loadSettings(): Settings {
-  const d: Settings = { touch: 'auto', autoGas: false };
+  const d: Settings = { touch: 'auto', autoGas: false, sfx: true, music: true };
   try {
     const t = localStorage.getItem(SETTINGS_KEY); if (!t) return d;
     const j = JSON.parse(t) as Partial<Settings>;
-    return { touch: j.touch === 'on' || j.touch === 'off' ? j.touch : 'auto', autoGas: !!j.autoGas };
+    return { touch: j.touch === 'on' || j.touch === 'off' ? j.touch : 'auto', autoGas: !!j.autoGas, sfx: j.sfx !== false, music: j.music !== false };
   } catch { return d; }
 }
 export function saveSettings(s: Settings): void { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); } catch { blocked = true; } }
