@@ -1,0 +1,525 @@
+{
+  "sfx": {
+    "siren-wail": {
+      "files": [
+        {
+          "m4a": "audio/sfx/siren-wail-0.m4a",
+          "ogg": "audio/sfx/siren-wail-0.ogg",
+          "seed": 3454620409
+        },
+        {
+          "m4a": "audio/sfx/siren-wail-1.m4a",
+          "ogg": "audio/sfx/siren-wail-1.ogg",
+          "seed": 3437842790
+        }
+      ],
+      "loop": true
+    },
+    "engine-idle": {
+      "files": [
+        {
+          "m4a": "audio/sfx/engine-idle-0.m4a",
+          "ogg": "audio/sfx/engine-idle-0.ogg",
+          "seed": 1808708945
+        }
+      ],
+      "loop": true
+    },
+    "engine-run": {
+      "files": [
+        {
+          "m4a": "audio/sfx/engine-run-0.m4a",
+          "ogg": "audio/sfx/engine-run-0.ogg",
+          "seed": 2187524558
+        }
+      ],
+      "loop": true
+    },
+    "skid": {
+      "files": [
+        {
+          "m4a": "audio/sfx/skid-0.m4a",
+          "ogg": "audio/sfx/skid-0.ogg",
+          "seed": 904501843
+        },
+        {
+          "m4a": "audio/sfx/skid-1.m4a",
+          "ogg": "audio/sfx/skid-1.ogg",
+          "seed": 887724224
+        },
+        {
+          "m4a": "audio/sfx/skid-2.m4a",
+          "ogg": "audio/sfx/skid-2.ogg",
+          "seed": 938057081
+        }
+      ],
+      "loop": false
+    },
+    "crash-building": {
+      "files": [
+        {
+          "m4a": "audio/sfx/crash-building-0.m4a",
+          "ogg": "audio/sfx/crash-building-0.ogg",
+          "seed": 3729656534
+        },
+        {
+          "m4a": "audio/sfx/crash-building-1.m4a",
+          "ogg": "audio/sfx/crash-building-1.ogg",
+          "seed": 3746434153
+        },
+        {
+          "m4a": "audio/sfx/crash-building-2.m4a",
+          "ogg": "audio/sfx/crash-building-2.ogg",
+          "seed": 3696101296
+        }
+      ],
+      "loop": false
+    },
+    "crash-car": {
+      "files": [
+        {
+          "m4a": "audio/sfx/crash-car-0.m4a",
+          "ogg": "audio/sfx/crash-car-0.ogg",
+          "seed": 3435784538
+        },
+        {
+          "m4a": "audio/sfx/crash-car-1.m4a",
+          "ogg": "audio/sfx/crash-car-1.ogg",
+          "seed": 3452562157
+        },
+        {
+          "m4a": "audio/sfx/crash-car-2.m4a",
+          "ogg": "audio/sfx/crash-car-2.ogg",
+          "seed": 3402229300
+        }
+      ],
+      "loop": false
+    },
+    "bump-prop": {
+      "files": [
+        {
+          "m4a": "audio/sfx/bump-prop-0.m4a",
+          "ogg": "audio/sfx/bump-prop-0.ogg",
+          "seed": 898400516
+        },
+        {
+          "m4a": "audio/sfx/bump-prop-1.m4a",
+          "ogg": "audio/sfx/bump-prop-1.ogg",
+          "seed": 915178135
+        },
+        {
+          "m4a": "audio/sfx/bump-prop-2.m4a",
+          "ogg": "audio/sfx/bump-prop-2.ogg",
+          "seed": 931955754
+        }
+      ],
+      "loop": false
+    },
+    "honk": {
+      "files": [
+        {
+          "m4a": "audio/sfx/honk-0.m4a",
+          "ogg": "audio/sfx/honk-0.ogg",
+          "seed": 1975419062
+        },
+        {
+          "m4a": "audio/sfx/honk-1.m4a",
+          "ogg": "audio/sfx/honk-1.ogg",
+          "seed": 1992196681
+        },
+        {
+          "m4a": "audio/sfx/honk-2.m4a",
+          "ogg": "audio/sfx/honk-2.ogg",
+          "seed": 1941863824
+        }
+      ],
+      "loop": false
+    },
+    "litter": {
+      "files": [
+        {
+          "m4a": "audio/sfx/litter-0.m4a",
+          "ogg": "audio/sfx/litter-0.ogg",
+          "seed": 1692671116
+        },
+        {
+          "m4a": "audio/sfx/litter-1.m4a",
+          "ogg": "audio/sfx/litter-1.ogg",
+          "seed": 1709448735
+        }
+      ],
+      "loop": false
+    },
+    "ticket": {
+      "files": [
+        {
+          "m4a": "audio/sfx/ticket-0.m4a",
+          "ogg": "audio/sfx/ticket-0.ogg",
+          "seed": 3925222968
+        },
+        {
+          "m4a": "audio/sfx/ticket-1.m4a",
+          "ogg": "audio/sfx/ticket-1.ogg",
+          "seed": 3942000587
+        },
+        {
+          "m4a": "audio/sfx/ticket-2.m4a",
+          "ogg": "audio/sfx/ticket-2.ogg",
+          "seed": 3958778206
+        }
+      ],
+      "loop": false
+    },
+    "demerit": {
+      "files": [
+        {
+          "m4a": "audio/sfx/demerit-0.m4a",
+          "ogg": "audio/sfx/demerit-0.ogg",
+          "seed": 2980298190
+        },
+        {
+          "m4a": "audio/sfx/demerit-1.m4a",
+          "ogg": "audio/sfx/demerit-1.ogg",
+          "seed": 2997075809
+        }
+      ],
+      "loop": false
+    },
+    "pump": {
+      "files": [
+        {
+          "m4a": "audio/sfx/pump-0.m4a",
+          "ogg": "audio/sfx/pump-0.ogg",
+          "seed": 35524646
+        }
+      ],
+      "loop": true
+    },
+    "donut": {
+      "files": [
+        {
+          "m4a": "audio/sfx/donut-0.m4a",
+          "ogg": "audio/sfx/donut-0.ogg",
+          "seed": 997941698
+        },
+        {
+          "m4a": "audio/sfx/donut-1.m4a",
+          "ogg": "audio/sfx/donut-1.ogg",
+          "seed": 1014719317
+        }
+      ],
+      "loop": false
+    },
+    "gunshot": {
+      "files": [
+        {
+          "m4a": "audio/sfx/gunshot-0.m4a",
+          "ogg": "audio/sfx/gunshot-0.ogg",
+          "seed": 3470598408
+        },
+        {
+          "m4a": "audio/sfx/gunshot-1.m4a",
+          "ogg": "audio/sfx/gunshot-1.ogg",
+          "seed": 3487376027
+        },
+        {
+          "m4a": "audio/sfx/gunshot-2.m4a",
+          "ogg": "audio/sfx/gunshot-2.ogg",
+          "seed": 3504153646
+        }
+      ],
+      "loop": false
+    },
+    "hit-metal": {
+      "files": [
+        {
+          "m4a": "audio/sfx/hit-metal-0.m4a",
+          "ogg": "audio/sfx/hit-metal-0.ogg",
+          "seed": 1420795241
+        },
+        {
+          "m4a": "audio/sfx/hit-metal-1.m4a",
+          "ogg": "audio/sfx/hit-metal-1.ogg",
+          "seed": 1404017622
+        },
+        {
+          "m4a": "audio/sfx/hit-metal-2.m4a",
+          "ogg": "audio/sfx/hit-metal-2.ogg",
+          "seed": 1387240003
+        }
+      ],
+      "loop": false
+    },
+    "apb": {
+      "files": [
+        {
+          "m4a": "audio/sfx/apb-0.m4a",
+          "ogg": "audio/sfx/apb-0.ogg",
+          "seed": 506632503
+        },
+        {
+          "m4a": "audio/sfx/apb-1.m4a",
+          "ogg": "audio/sfx/apb-1.ogg",
+          "seed": 489854884
+        }
+      ],
+      "loop": false
+    },
+    "arrest": {
+      "files": [
+        {
+          "m4a": "audio/sfx/arrest-0.m4a",
+          "ogg": "audio/sfx/arrest-0.ogg",
+          "seed": 2419830765
+        },
+        {
+          "m4a": "audio/sfx/arrest-1.m4a",
+          "ogg": "audio/sfx/arrest-1.ogg",
+          "seed": 2403053146
+        }
+      ],
+      "loop": false
+    },
+    "tap": {
+      "files": [
+        {
+          "m4a": "audio/sfx/tap-0.m4a",
+          "ogg": "audio/sfx/tap-0.ogg",
+          "seed": 3625178071
+        },
+        {
+          "m4a": "audio/sfx/tap-1.m4a",
+          "ogg": "audio/sfx/tap-1.ogg",
+          "seed": 3608400452
+        },
+        {
+          "m4a": "audio/sfx/tap-2.m4a",
+          "ogg": "audio/sfx/tap-2.ogg",
+          "seed": 3658733309
+        }
+      ],
+      "loop": false
+    },
+    "knock": {
+      "files": [
+        {
+          "m4a": "audio/sfx/knock-0.m4a",
+          "ogg": "audio/sfx/knock-0.ogg",
+          "seed": 3660529362
+        },
+        {
+          "m4a": "audio/sfx/knock-1.m4a",
+          "ogg": "audio/sfx/knock-1.ogg",
+          "seed": 3677306981
+        }
+      ],
+      "loop": false
+    },
+    "confession": {
+      "files": [
+        {
+          "m4a": "audio/sfx/confession-0.m4a",
+          "ogg": "audio/sfx/confession-0.ogg",
+          "seed": 1909554695
+        }
+      ],
+      "loop": false
+    },
+    "lawyer": {
+      "files": [
+        {
+          "m4a": "audio/sfx/lawyer-0.m4a",
+          "ogg": "audio/sfx/lawyer-0.ogg",
+          "seed": 1735256732
+        }
+      ],
+      "loop": false
+    },
+    "shift-bell": {
+      "files": [
+        {
+          "m4a": "audio/sfx/shift-bell-0.m4a",
+          "ogg": "audio/sfx/shift-bell-0.ogg",
+          "seed": 406705902
+        }
+      ],
+      "loop": false
+    },
+    "ui": {
+      "files": [
+        {
+          "m4a": "audio/sfx/ui-0.m4a",
+          "ogg": "audio/sfx/ui-0.ogg",
+          "seed": 4130899990
+        },
+        {
+          "m4a": "audio/sfx/ui-1.m4a",
+          "ogg": "audio/sfx/ui-1.ogg",
+          "seed": 4147677609
+        },
+        {
+          "m4a": "audio/sfx/ui-2.m4a",
+          "ogg": "audio/sfx/ui-2.ogg",
+          "seed": 4097344752
+        }
+      ],
+      "loop": false
+    },
+    "purchase": {
+      "files": [
+        {
+          "m4a": "audio/sfx/purchase-0.m4a",
+          "ogg": "audio/sfx/purchase-0.ogg",
+          "seed": 595691159
+        },
+        {
+          "m4a": "audio/sfx/purchase-1.m4a",
+          "ogg": "audio/sfx/purchase-1.ogg",
+          "seed": 578913540
+        }
+      ],
+      "loop": false
+    },
+    "fuel-low": {
+      "files": [
+        {
+          "m4a": "audio/sfx/fuel-low-0.m4a",
+          "ogg": "audio/sfx/fuel-low-0.ogg",
+          "seed": 3987843943
+        }
+      ],
+      "loop": false
+    },
+    "disabled": {
+      "files": [
+        {
+          "m4a": "audio/sfx/disabled-0.m4a",
+          "ogg": "audio/sfx/disabled-0.ogg",
+          "seed": 4028718040
+        }
+      ],
+      "loop": false
+    },
+    "splash": {
+      "files": [
+        {
+          "m4a": "audio/sfx/splash-0.m4a",
+          "ogg": "audio/sfx/splash-0.ogg",
+          "seed": 1927987443
+        },
+        {
+          "m4a": "audio/sfx/splash-1.m4a",
+          "ogg": "audio/sfx/splash-1.ogg",
+          "seed": 1911209824
+        }
+      ],
+      "loop": false
+    }
+  },
+  "music": {
+    "title": {
+      "m4a": "audio/music/title.m4a",
+      "ogg": "audio/music/title.ogg",
+      "loop": false,
+      "seed": 2556802313
+    },
+    "patrol": {
+      "m4a": "audio/music/patrol.m4a",
+      "ogg": "audio/music/patrol.ogg",
+      "loop": true,
+      "seed": 3166911771
+    },
+    "pursuit": {
+      "m4a": "audio/music/pursuit.m4a",
+      "ogg": "audio/music/pursuit.ogg",
+      "loop": true,
+      "seed": 250940285
+    },
+    "shop": {
+      "m4a": "audio/music/shop.m4a",
+      "ogg": "audio/music/shop.ogg",
+      "loop": true,
+      "seed": 2823282857
+    },
+    "shift-end": {
+      "m4a": "audio/music/shift-end.m4a",
+      "ogg": "audio/music/shift-end.ogg",
+      "loop": false,
+      "seed": 54835195
+    },
+    "fired": {
+      "m4a": "audio/music/fired.m4a",
+      "ogg": "audio/music/fired.ogg",
+      "loop": false,
+      "seed": 1414843271
+    }
+  },
+  "voice": {
+    "shift-litterbug": {
+      "m4a": "audio/voice/shift-litterbug.m4a",
+      "ogg": "audio/voice/shift-litterbug.ogg",
+      "text": "Unit seven, morning. Quota today: litterbugs. Light them up and write them up.",
+      "seed": 1392458984
+    },
+    "shift-speeder": {
+      "m4a": "audio/voice/shift-speeder.m4a",
+      "ogg": "audio/voice/shift-speeder.ogg",
+      "text": "Unit seven, your quota today is speeders. Watch the boulevards.",
+      "seed": 1392458984
+    },
+    "shift-hitchhiker": {
+      "m4a": "audio/voice/shift-hitchhiker.m4a",
+      "ogg": "audio/voice/shift-hitchhiker.ogg",
+      "text": "Unit seven, quota today: hitchhikers. Check the corners, be polite.",
+      "seed": 1392458984
+    },
+    "shift-drunk": {
+      "m4a": "audio/voice/shift-drunk.m4a",
+      "ogg": "audio/voice/shift-drunk.ogg",
+      "text": "Unit seven, quota today: impaired drivers. Look for the weavers.",
+      "seed": 1392458984
+    },
+    "shift-honker": {
+      "m4a": "audio/voice/shift-honker.m4a",
+      "ogg": "audio/voice/shift-honker.ogg",
+      "text": "Unit seven, quota today is noise complaints. Find the honkers.",
+      "seed": 1392458984
+    },
+    "quota-met": {
+      "m4a": "audio/voice/quota-met.m4a",
+      "ogg": "audio/voice/quota-met.ogg",
+      "text": "Unit seven, that's your quota. Nice work. Keep rolling for bonus.",
+      "seed": 1392458984
+    },
+    "apb": {
+      "m4a": "audio/voice/apb.m4a",
+      "ogg": "audio/voice/apb.ogg",
+      "text": "All units, all points bulletin. Wanted driver in your sector, dark red muscle car. Stop and detain.",
+      "seed": 1392458984
+    },
+    "fuel-low": {
+      "m4a": "audio/voice/fuel-low.m4a",
+      "ogg": "audio/voice/fuel-low.ogg",
+      "text": "Unit seven, you're running low on fuel. Find a pump.",
+      "seed": 1392458984
+    },
+    "shift-end": {
+      "m4a": "audio/voice/shift-end.m4a",
+      "ogg": "audio/voice/shift-end.ogg",
+      "text": "Unit seven, end of shift. Bring it in.",
+      "seed": 1392458984
+    },
+    "fired": {
+      "m4a": "audio/voice/fired.m4a",
+      "ogg": "audio/voice/fired.ogg",
+      "text": "Unit seven, report to the chief's office. Turn in your badge.",
+      "seed": 1392458984
+    },
+    "arrest": {
+      "m4a": "audio/voice/arrest.m4a",
+      "ogg": "audio/voice/arrest.ogg",
+      "text": "Copy that, unit seven. Suspect in custody.",
+      "seed": 1392458984
+    }
+  }
+}

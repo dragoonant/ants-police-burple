@@ -1,0 +1,350 @@
+{
+  "_comment": "Every generated 2D asset. Prompts describe vehicles, people and places in plain words, measurements and materials; never style labels. Flux klein, text to image. 'frame' tells process.mjs how to cut it out: 'cutout' = flood-fill key from the corners then trim; 'tile' = keep whole, make seamless-ish by centre crop; 'full' = keep whole.",
+  "common": {
+    "cutoutTail": ", a true plan view photographed straight down from directly overhead with the camera axis vertical, like an aerial survey photograph, no perspective at all, the roof seen flat and the front and sides hidden beneath it, nose pointing to the top of the frame, centred with a wide empty margin on every side, isolated on a plain pure white background, soft even overcast light with no cast shadow, realistic, sharp focus, wordless and untitled",
+    "tileTail": ", a top-down orthographic photograph filling the whole frame edge to edge, flat even lighting with no cast shadows and no perspective, a square game texture, wordless",
+    "portraitTail": ", head and shoulders, facing the camera, neutral expression, plain pale grey wall behind with faint horizontal height lines, flat frontal flash lighting, realistic photograph, wordless and untitled"
+  },
+  "assets": [
+    {
+      "name": "cruiser",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 300,
+      "prompt": "a top-down view of one police patrol sedan, white body with a dark navy stripe along the doors and a navy bonnet panel, a red and blue roof light bar across the middle of the roof, chrome push bar on the nose, black tyres",
+      "bg": "green"
+    },
+    {
+      "name": "civilian-0",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 280,
+      "prompt": "a top-down view of one ordinary four-door family sedan, pale silver paint, dark tinted glass roof outline",
+      "bg": "green"
+    },
+    {
+      "name": "civilian-1",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 280,
+      "prompt": "a top-down view of one ordinary compact hatchback, deep blue paint"
+    },
+    {
+      "name": "civilian-2",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 280,
+      "prompt": "a top-down view of one ordinary four-door sedan, dark cherry red paint"
+    },
+    {
+      "name": "civilian-3",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 280,
+      "prompt": "a top-down view of one small two-door coupe, sun-faded teal paint"
+    },
+    {
+      "name": "civilian-4",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 280,
+      "prompt": "a top-down view of one ordinary four-door sedan, cream white paint",
+      "bg": "green"
+    },
+    {
+      "name": "civilian-5",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 280,
+      "prompt": "a top-down view of one boxy station wagon, mustard yellow paint with wood-grain side panels"
+    },
+    {
+      "name": "van",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 300,
+      "prompt": "a top-down view of one plain delivery van, white roof, grey body",
+      "bg": "green"
+    },
+    {
+      "name": "pickup",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 300,
+      "prompt": "a top-down view of one pickup truck with an open empty bed, dusty brown paint"
+    },
+    {
+      "name": "offender-litterbug",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 280,
+      "prompt": "a top-down view of one battered old hatchback, faded beige paint with rust patches, dented roof, a crumpled paper bag on the roof edge"
+    },
+    {
+      "name": "offender-speeder",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 280,
+      "prompt": "a top-down view of one low wide sports coupe, bright yellow paint with a black racing stripe down the centre, large rear spoiler"
+    },
+    {
+      "name": "offender-drunk",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 280,
+      "prompt": "a top-down view of one long old station wagon, dull olive green paint, a roof rack with loose boxes"
+    },
+    {
+      "name": "offender-honker",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 280,
+      "prompt": "a top-down view of one small boxy compact car, bright orange paint, a large chrome air horn mounted on the roof"
+    },
+    {
+      "name": "offender-wanted",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 300,
+      "prompt": "a top-down view of one wide muscle car, dark blood red paint with matte black bonnet, hood scoop, fat rear tyres"
+    },
+    {
+      "name": "pedestrian-0",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 120,
+      "prompt": "a top-down view of one adult walking, short dark hair, light blue shirt, dark trousers, arms slightly out"
+    },
+    {
+      "name": "pedestrian-1",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 120,
+      "prompt": "a top-down view of one adult walking, long brown hair, red summer dress"
+    },
+    {
+      "name": "pedestrian-2",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 120,
+      "prompt": "a top-down view of one adult walking, wide straw sun hat, white shirt, khaki shorts"
+    },
+    {
+      "name": "pedestrian-3",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 120,
+      "prompt": "a top-down view of one adult walking, grey hair, green jacket, black trousers"
+    },
+    {
+      "name": "hitchhiker",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 130,
+      "prompt": "a top-down view of one adult standing still with one arm held out sideways and a thumb up, denim jacket, a duffel bag at the feet"
+    },
+    {
+      "name": "palm",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 260,
+      "prompt": "a top-down view of one tall palm tree, a star of long green fronds around a small brown trunk top"
+    },
+    {
+      "name": "tree",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 240,
+      "prompt": "a top-down view of one round leafy shade tree, dense green canopy"
+    },
+    {
+      "name": "bush",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 140,
+      "prompt": "a top-down view of one low round trimmed hedge bush, dusty green"
+    },
+    {
+      "name": "hydrant",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 70,
+      "prompt": "a top-down view of one small red fire hydrant"
+    },
+    {
+      "name": "lamp",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 90,
+      "prompt": "a top-down view of one street lamp post, a grey pole top with a round lamp head"
+    },
+    {
+      "name": "sign",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 80,
+      "prompt": "a top-down view of one blank octagonal red street sign on a pole"
+    },
+    {
+      "name": "cactus",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 120,
+      "prompt": "a top-down view of one tall saguaro cactus with two arms, pale green"
+    },
+    {
+      "name": "litter",
+      "frame": "cutout",
+      "aspect": "1:1",
+      "px": 48,
+      "prompt": "a top-down view of one crumpled plain unprinted brown paper bag next to one crushed plain unlabelled silver drink can, no logos, no lettering"
+    },
+    {
+      "name": "asphalt",
+      "frame": "tile",
+      "aspect": "1:1",
+      "px": 256,
+      "prompt": "dark warm grey asphalt road surface with fine uniform aggregate, slightly sun-faded, no cracks, no markings, no tyre tracks"
+    },
+    {
+      "name": "sidewalk",
+      "frame": "tile",
+      "aspect": "1:1",
+      "px": 256,
+      "prompt": "a dense regular grid of many small square pale warm concrete paving slabs, at least eight slabs across, thin straight joint lines, seamless pattern"
+    },
+    {
+      "name": "grass",
+      "frame": "tile",
+      "aspect": "1:1",
+      "px": 256,
+      "prompt": "dry sunlit lawn grass, yellow-green"
+    },
+    {
+      "name": "sand",
+      "frame": "tile",
+      "aspect": "1:1",
+      "px": 256,
+      "prompt": "packed pale sandy gravel of a parking lot"
+    },
+    {
+      "name": "pool",
+      "frame": "tile",
+      "aspect": "1:1",
+      "px": 256,
+      "prompt": "clear turquoise swimming pool water with small ripples and light caustics"
+    },
+    {
+      "name": "roof-0",
+      "frame": "tile",
+      "aspect": "1:1",
+      "px": 256,
+      "prompt": "terracotta clay barrel roof tiles in neat rows"
+    },
+    {
+      "name": "roof-1",
+      "frame": "tile",
+      "aspect": "1:1",
+      "px": 256,
+      "prompt": "pale sand coloured flat stucco roof with a few vents"
+    },
+    {
+      "name": "roof-2",
+      "frame": "tile",
+      "aspect": "1:1",
+      "px": 256,
+      "prompt": "light grey gravel flat roof with two square air conditioning units"
+    },
+    {
+      "name": "roof-3",
+      "frame": "tile",
+      "aspect": "1:1",
+      "px": 256,
+      "prompt": "faded red asphalt shingle roof in rows"
+    },
+    {
+      "name": "roof-4",
+      "frame": "tile",
+      "aspect": "1:1",
+      "px": 256,
+      "prompt": "white painted flat roof with solar panels in a grid"
+    },
+    {
+      "name": "roof-5",
+      "frame": "tile",
+      "aspect": "1:1",
+      "px": 256,
+      "prompt": "corrugated sheet metal roof, warm rust brown"
+    },
+    {
+      "name": "mugshot-0",
+      "frame": "full",
+      "aspect": "3:4",
+      "px": 384,
+      "prompt": "a booking photograph of a man in his forties with a thick moustache, slicked-back dark hair and a bowling shirt"
+    },
+    {
+      "name": "mugshot-1",
+      "frame": "full",
+      "aspect": "3:4",
+      "px": 384,
+      "prompt": "a booking photograph of a woman in her thirties with a sharp blonde bob, large hoop earrings and a leather jacket"
+    },
+    {
+      "name": "mugshot-2",
+      "frame": "full",
+      "aspect": "3:4",
+      "px": 384,
+      "prompt": "a booking photograph of a heavy-set man in his fifties with a shaved head, a grey goatee and a Hawaiian shirt"
+    },
+    {
+      "name": "mugshot-3",
+      "frame": "full",
+      "aspect": "3:4",
+      "px": 384,
+      "prompt": "a booking photograph of a young man in his twenties with a mullet, a thin chain and a sleeveless denim vest"
+    },
+    {
+      "name": "mugshot-4",
+      "frame": "full",
+      "aspect": "3:4",
+      "px": 384,
+      "prompt": "a booking photograph of a woman in her fifties with tall curled grey hair, cat-eye glasses and a floral blouse"
+    },
+    {
+      "name": "mugshot-5",
+      "frame": "full",
+      "aspect": "3:4",
+      "px": 384,
+      "prompt": "a booking photograph of a wiry man in his sixties with a sunburnt face, a white stubble beard and a trucker cap"
+    },
+    {
+      "name": "mugshot-6",
+      "frame": "full",
+      "aspect": "3:4",
+      "px": 384,
+      "prompt": "a booking photograph of a woman in her twenties with braided dark hair, a nose ring and a mechanic's overall"
+    },
+    {
+      "name": "mugshot-7",
+      "frame": "full",
+      "aspect": "3:4",
+      "px": 384,
+      "prompt": "a booking photograph of a man in his thirties with a perm, aviator sunglasses pushed up on his head and a loud striped suit"
+    },
+    {
+      "name": "title-key-art",
+      "frame": "full",
+      "aspect": "9:16",
+      "px": 1080,
+      "prompt": "a white police patrol sedan with a navy stripe and a red and blue roof light bar parked at an angle on a wide empty boulevard in a sun-bleached southwestern American city at golden hour, palm trees and low stucco strip malls with terracotta roofs behind, long soft shadows, warm haze, the sky fading from amber to pale turquoise, cinematic still, realistic, deep shadows, wordless and untitled, full-bleed"
+    },
+    {
+      "name": "title-key-art-wide",
+      "frame": "full",
+      "aspect": "16:9",
+      "px": 1920,
+      "prompt": "a white police patrol sedan with a navy stripe and a red and blue roof light bar parked at an angle on a wide empty boulevard in a sun-bleached southwestern American city at golden hour, palm trees and low stucco strip malls with terracotta roofs behind, long soft shadows, warm haze, the sky fading from amber to pale turquoise, cinematic still, realistic, deep shadows, wordless and untitled, full-bleed"
+    }
+  ]
+}

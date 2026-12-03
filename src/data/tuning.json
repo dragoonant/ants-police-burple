@@ -1,43 +1,275 @@
 {
   "_comment": "Every number the engine uses. Values marked in docs/spec/10-rules.md as (tune) are starting guesses; a change needs an npm run sim result (rule 30). Units: metres, seconds, metres per second.",
   "tick": 0.016666667,
-  "city": { "blocksX": 9, "blocksY": 9, "blockSize": 48, "roadWidth": 12, "sidewalk": 3, "laneOffset": 3, "gasStations": 3, "donutShops": 2 },
-  "player": {
-    "length": 4.6, "width": 2.0,
-    "maxSpeed": 24, "accel": 10, "brake": 20, "coast": 3, "reverseMax": 4,
-    "steerRate": 2.4, "steerLowSpeed": 6, "steerHighSpeedFactor": 0.45,
-    "offRoadSpeedFactor": 0.55, "offRoadDrag": 6,
-    "buildingBounceSpeedFactor": 0.25, "propBounceSpeedFactor": 0.5, "propBreakSpeed": 6,
-    "crashMinSpeed": 5, "crashCooldown": 1.0,
-    "fuelMax": 100, "fuelBurnIdle": 0.25, "fuelBurnThrottle": 1.6, "fuelLowAt": 20, "refuelRate": 30, "refuelMaxSpeed": 1.5,
-    "upgradeMaxSpeedPerLevel": 0.12, "upgradeAccelPerLevel": 0.12, "upgradeBrakePerLevel": 0.2, "upgradeSirenRangePerLevel": 0.3, "upgradeGripPerLevel": 0.15, "upgradeArmorPerLevel": 0.25
+  "city": {
+    "blocksX": 9,
+    "blocksY": 9,
+    "blockSize": 48,
+    "roadWidth": 12,
+    "sidewalk": 3,
+    "laneOffset": 3,
+    "gasStations": 3,
+    "donutShops": 2
   },
-  "siren": { "range": 13, "pulloverTime": 1.6, "pulloverDecay": 0.8, "offenderStopDecel": 9, "ticketRange": 9, "ticketMaxSpeed": 4 },
-  "traffic": { "cars": 26, "carSpeed": 9, "carSpeedVariance": 3, "carLength": 4.4, "carWidth": 1.9, "followGap": 7, "pedestrians": 40, "pedSpeed": 1.3, "crossChance": 0.004, "spawnMinDistance": 25, "despawnDistance": 220 },
+  "player": {
+    "length": 4.6,
+    "width": 2,
+    "maxSpeed": 24,
+    "accel": 10,
+    "brake": 20,
+    "coast": 3,
+    "reverseMax": 4,
+    "steerRate": 2.4,
+    "steerLowSpeed": 6,
+    "steerHighSpeedFactor": 0.45,
+    "offRoadSpeedFactor": 0.55,
+    "offRoadDrag": 6,
+    "buildingBounceSpeedFactor": 0.25,
+    "propBounceSpeedFactor": 0.5,
+    "propBreakSpeed": 6,
+    "crashMinSpeed": 5,
+    "crashCooldown": 1,
+    "fuelMax": 100,
+    "fuelBurnIdle": 0.25,
+    "fuelBurnThrottle": 1.6,
+    "fuelLowAt": 20,
+    "refuelRate": 30,
+    "refuelMaxSpeed": 1.5,
+    "upgradeMaxSpeedPerLevel": 0.12,
+    "upgradeAccelPerLevel": 0.12,
+    "upgradeBrakePerLevel": 0.2,
+    "upgradeSirenRangePerLevel": 0.3,
+    "upgradeGripPerLevel": 0.15,
+    "upgradeArmorPerLevel": 0.25
+  },
+  "siren": {
+    "range": 13,
+    "pulloverTime": 1.6,
+    "pulloverDecay": 0.8,
+    "offenderStopDecel": 9,
+    "ticketRange": 9,
+    "ticketMaxSpeed": 4
+  },
+  "traffic": {
+    "cars": 26,
+    "carSpeed": 9,
+    "carSpeedVariance": 3,
+    "carLength": 4.4,
+    "carWidth": 1.9,
+    "followGap": 7,
+    "pedestrians": 40,
+    "pedSpeed": 1.3,
+    "crossChance": 0.004,
+    "spawnMinDistance": 25,
+    "despawnDistance": 220
+  },
   "offenders": {
-    "aliveOfQuotaKind": 3, "aliveOther": 2, "spawnMinDistance": 40, "spawnMaxDistance": 110, "despawnDistance": 200,
-    "litterbug": { "speed": 8, "litterEvery": 3.5, "score": 250, "cash": 60, "canFlee": false },
-    "speeder": { "speed": 19, "score": 300, "cash": 80, "canFlee": true, "fleeSpeed": 21 },
-    "hitchhiker": { "speed": 0, "score": 200, "cash": 50, "canFlee": false },
-    "drunk": { "speed": 7, "weaveAmplitude": 2.5, "weavePeriod": 2.2, "score": 350, "cash": 90, "canFlee": false },
-    "honker": { "speed": 10, "honkEvery": 2.0, "score": 220, "cash": 55, "canFlee": false }
+    "aliveOfQuotaKind": 3,
+    "aliveOther": 2,
+    "spawnMinDistance": 40,
+    "spawnMaxDistance": 110,
+    "despawnDistance": 200,
+    "litterbug": {
+      "speed": 8,
+      "litterEvery": 3.5,
+      "score": 250,
+      "cash": 60,
+      "canFlee": false
+    },
+    "speeder": {
+      "speed": 19,
+      "score": 300,
+      "cash": 80,
+      "canFlee": true,
+      "fleeSpeed": 21
+    },
+    "hitchhiker": {
+      "speed": 0,
+      "score": 200,
+      "cash": 50,
+      "canFlee": false
+    },
+    "drunk": {
+      "speed": 7,
+      "weaveAmplitude": 2.5,
+      "weavePeriod": 2.2,
+      "score": 350,
+      "cash": 90,
+      "canFlee": false
+    },
+    "honker": {
+      "speed": 10,
+      "honkEvery": 2,
+      "score": 220,
+      "cash": 55,
+      "canFlee": false
+    }
   },
   "wanted": {
-    "firstDay": 3, "everyDays": 1, "spawnAfterSeconds": 20, "speed": 20, "ramsToDisable": 3, "shotsToDisable": 5, "ramMinRelativeSpeed": 4, "ramCooldown": 0.8,
-    "bounty": 1000, "bountyCash": 300, "arrestRange": 9, "arrestMaxSpeed": 4, "timeBonus": 20
+    "firstDay": 3,
+    "everyDays": 1,
+    "spawnAfterSeconds": 20,
+    "speed": 20,
+    "ramsToDisable": 3,
+    "shotsToDisable": 5,
+    "ramMinRelativeSpeed": 4,
+    "ramCooldown": 0.8,
+    "bounty": 1000,
+    "bountyCash": 300,
+    "arrestRange": 9,
+    "arrestMaxSpeed": 4,
+    "timeBonus": 20
   },
-  "gun": { "bulletSpeed": 60, "bulletLife": 0.9, "fireInterval": 0.3, "civilianHitDemerit": true },
-  "interrogation": { "duration": 14, "meterPerTap": 7, "meterDecay": 9, "meterGoal": 100, "chiefMinGap": 2.5, "chiefMaxGap": 5.0, "chiefWarn": 0.5, "chiefWatch": 1.1, "maxForceDemerits": 1 },
-  "shift": { "baseSeconds": 120, "secondsPerDay": 10, "maxSeconds": 180, "baseQuota": 3, "quotaPerDay": 1, "maxQuota": 10, "timeBonusPerSecond": 10, "quotaBonus": 500, "demeritsToFire": 9, "kindsByDay": ["litterbug", "speeder", "hitchhiker", "drunk", "honker"] },
-  "demerits": { "civilianCar": 1, "pedestrian": 1, "missedQuota": 1, "outOfFuel": 1, "excessiveForce": 1, "shotCivilian": 1 },
-  "donut": { "score": 150, "timeBonus": 8, "perShift": 1, "maxSpeed": 2 },
+  "gun": {
+    "bulletSpeed": 60,
+    "bulletLife": 0.9,
+    "fireInterval": 0.3,
+    "civilianHitDemerit": true
+  },
+  "interrogation": {
+    "duration": 14,
+    "meterPerTap": 7,
+    "meterDecay": 9,
+    "meterGoal": 100,
+    "chiefMinGap": 2.5,
+    "chiefMaxGap": 5,
+    "chiefWarn": 0.5,
+    "chiefWatch": 1.1,
+    "maxForceDemerits": 1
+  },
+  "shift": {
+    "baseSeconds": 120,
+    "secondsPerDay": 10,
+    "maxSeconds": 180,
+    "baseQuota": 3,
+    "quotaPerDay": 1,
+    "maxQuota": 10,
+    "timeBonusPerSecond": 10,
+    "quotaBonus": 500,
+    "demeritsToFire": 9,
+    "kindsByDay": [
+      "litterbug",
+      "speeder",
+      "hitchhiker",
+      "drunk",
+      "honker"
+    ]
+  },
+  "demerits": {
+    "civilianCar": 1,
+    "pedestrian": 1,
+    "missedQuota": 1,
+    "outOfFuel": 1,
+    "excessiveForce": 1,
+    "shotCivilian": 1
+  },
+  "donut": {
+    "score": 150,
+    "timeBonus": 8,
+    "perShift": 1,
+    "maxSpeed": 2
+  },
   "shop": {
-    "engine": { "name": "Engine", "max": 3, "base": 300, "growth": 1.5 },
-    "brakes": { "name": "Brakes", "max": 3, "base": 200, "growth": 1.5 },
-    "siren": { "name": "Siren", "max": 3, "base": 250, "growth": 1.5 },
-    "tires": { "name": "Tires", "max": 3, "base": 200, "growth": 1.5 },
-    "armor": { "name": "Armor", "max": 3, "base": 300, "growth": 1.5 },
-    "radar": { "name": "Radar", "max": 1, "base": 350, "growth": 1 },
-    "gun": { "name": "Service pistol", "max": 1, "base": 500, "growth": 1 }
+    "engine": {
+      "name": "Engine",
+      "max": 3,
+      "base": 300,
+      "growth": 1.5
+    },
+    "brakes": {
+      "name": "Brakes",
+      "max": 3,
+      "base": 200,
+      "growth": 1.5
+    },
+    "siren": {
+      "name": "Siren",
+      "max": 3,
+      "base": 250,
+      "growth": 1.5
+    },
+    "tires": {
+      "name": "Tires",
+      "max": 3,
+      "base": 200,
+      "growth": 1.5
+    },
+    "armor": {
+      "name": "Armor",
+      "max": 3,
+      "base": 300,
+      "growth": 1.5
+    },
+    "radar": {
+      "name": "Radar",
+      "max": 1,
+      "base": 350,
+      "growth": 1
+    },
+    "gun": {
+      "name": "Service pistol",
+      "max": 1,
+      "base": 500,
+      "growth": 1
+    }
+  },
+  "engine": {
+    "_comment": "Engine-internal numbers added by the engine agent (not in the spec text). Same rule as the rest: change only with a sim result.",
+    "lotMinSide": 12,
+    "lotSplitMin": 0.35,
+    "lotSplitMax": 0.65,
+    "zoneLong": 14,
+    "zoneShort": 10,
+    "zoneMinBlockGap": 2,
+    "propSpacingMin": 9,
+    "propSpacingMax": 16,
+    "propEdgeInset": 1.5,
+    "propCornerClear": 4,
+    "parkPropsMin": 3,
+    "parkPropsMax": 6,
+    "edgeMargin": 1.5,
+    "litterLife": 25,
+    "litterMax": 60,
+    "ticketedFade": 2,
+    "civAccel": 5,
+    "civBrake": 12,
+    "civHitHold": 2,
+    "civHitSpeedFactor": 0.3,
+    "playerHitSpeedFactor": 0.5,
+    "laneTolerance": 1.5,
+    "turnDecideDistance": 25,
+    "turnMinLead": 4,
+    "turnPassDistance": 3.5,
+    "straightWeight": 2,
+    "headingRate": 6,
+    "lateralSpeed": 10,
+    "kerbSpeed": 1.5,
+    "kerbMargin": 0.4,
+    "deadlockSeconds": 4,
+    "pedRadius": 0.5,
+    "pedStopDistance": 3,
+    "pedCrossLookahead": 4,
+    "pedWalkLine": 1.5,
+    "pedBlockDistance": 6,
+    "viewDistance": 60,
+    "spawnClearGap": 7,
+    "spawnAttempts": 40,
+    "fleeChance": 0.35,
+    "fleeIgnoreSeconds": 6,
+    "fleeDistance": 30,
+    "fleePulloverMark": 0.5,
+    "hitchhikerSize": 0.8,
+    "colours": 8,
+    "portraits": 12,
+    "vanChance": 0.15,
+    "pickupChance": 0.15,
+    "vanLengthFactor": 1.2,
+    "pickupLengthFactor": 1.1,
+    "armorBounceCap": 0.9,
+    "bulletRadius": 0.3,
+    "shotHitSpeedFactor": 0.7,
+    "offenderHitSpeedFactor": 0.4,
+    "rammedSpeedFactor": 0.6,
+    "maxDt": 0.1
   }
 }

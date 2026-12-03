@@ -104,6 +104,36 @@ Coordinates: metres, +x east, +y south (screen space). Heading 0 = east, pi/2 = 
 - **UI-9** Stand-in art is procedural vector drawing in the palette of `docs/presentation-concept.md`, pre-rendered to offscreen sprites once per device pixel ratio; M3 swaps the sprites for generated images at the same paths without changing the renderer's interface (`sprites.get(name)`).
 
 ## 99. Rulings
+Engine rulings logged while building M1 (2026-12-02). Ids cite the rule they interpret.
+
 - RULING: CAR-1 | reverse is allowed only from a standstill with the brake held | lets a player back out of a dead end without a separate control.
+- RULING: CAR-1 | no-input coasting also decays reverse speed toward 0 | symmetry.
+- RULING: CAR-5 | cars collide as two circles (nose and tail) of radius width/2 | cheap and good enough.
+- RULING: CAR-5 | civilian hit hold is 2 s (TRF-2); the hit flag resets when the cars are more than 0.3 m apart | stops one touch counting twice.
+- RULING: CAR-5 | running over a hitchhiker counts as a pedestrian hit (demerit, removed) | no rule existed.
+- RULING: CAR-5 | the civilian-car demerit only counts when the cruiser itself is moving at crashMinSpeed/2 or faster (2.5 m/s) | a parked cruiser is not blamed when a civilian drives into it.
+- RULING: CAR-6 | `fuelLow` fires each time the tank crosses below fuelLowAt | stateless.
+- RULING: CITY-1 | vehicles are clamped inside a 1.5 m world margin; a civilian or offender that reaches it stops, and lane spawns are rejected where no intersection lies ahead | keeps everything inside the map.
+- RULING: CITY-2 | one lane line per direction at laneOffset (the half-road is 6 m wide, so two visual lanes) | tuning has a single laneOffset.
+- RULING: CITY-4 | a zone block is one parking lot covering the whole block interior; the zone rectangle (14 x 10 m, or 10 x 14) touches the inner edge on its facing side | whole block is drivable, car can enter from any side.
+- RULING: TRF-1 | civilians pick straight (weight 2), left or right (weight 1) at the intersection, decided 25 m before it; they stop for any car, pedestrian or the player ahead, and a civilian stuck behind a non-player car for over 4 s ignores it (deadlock breaker) | stops four-way gridlock; the player is never ignored.
+- RULING: TRF-1 | a civilian about to turn also checks the lane it is turning into | stops them turning into a parked cruiser.
+- RULING: OFF-1 | hitchhikers are skipped by the siren and are ticketed in place when the cruiser is within ticketRange and slow | spec says always stoppable in place.
+- RULING: OFF-2 | in view means within 60 m; offenders spawn 60-110 m away. If no other unlocked kind exists (day 1) no "other" offenders spawn. Alive means loose, stopping or stopped | day 1 has only litterbugs unlocked.
+- RULING: OFF-5 | a non-fleeing offender beyond despawnDistance is removed silently and respawned; only a fleeing one emits `fled`; the wanted car never despawns | the quota flow stays fed.
 - RULING: TKT-2 | a stopped offender never flees again | avoids a frustrating loop; fleeing happens only during the talk-down.
+- RULING: TKT-2 / OFF-5 | the pullover meter of a fleeing speeder is held at 0 for the 6 s ignore window, so it cannot be stopped during it; after the window it can be talked down and `fleeing` clears when it becomes `stopping`; a speeder that never flees again stays a normal target | reconciles TKT-2 with OFF-5.
+- RULING: TKT-3 | `pulloverDone` fires when the offender is at rest on the kerb line (within 0.3 m) | spec says at rest.
+- RULING: DAY-7 / TKT-3 | `quota.done` is capped at `need`; extra quota-kind tickets score normally and count as bonus tickets (`quota:false`) | the sim invariant requires done <= need.
+- RULING: APB-1 | the wanted car spawns 60-110 m away on a lane; portrait 0-11; it flees by picking the intersection exit that points away from the cruiser while the cruiser is within 30 m | spec said turns away at intersections.
+- RULING: APB-3 | a ram needs relative speed >= ramMinRelativeSpeed (4) whatever crashMinSpeed is; a ram or shot on a non-loose wanted car does nothing | disabled car stays disabled.
+- RULING: GUN-2 | bullets pass through non-wanted offenders; they stop at buildings and at the map edge | no rule for them.
+- RULING: INT-4 | after the interrogation ends `state.interrogation` is null | phase is back to shift.
+- RULING: DAY-1 / DAY-6 | the tank is filled at every `startShift`, including day 1 (DAY-6 overrides DAY-1's "fuel it had") | the spec contradicted itself.
+- RULING: DAY-3 | time bonus is `round(clock x timeBonusPerSecond)`, also for a fuel ending; `missedQuota` and `outOfFuel` can both be given in one shift | simplest reading.
+- RULING: DAY-4 | demerits are clamped at 9; fired mid-shift builds the report with reason 'fired', emits `shiftEnd` then `fired`, and awards no time or quota bonus | the final report card needs a report.
 - RULING: DAY-5 | the shop is shown after every shift from day 1 even with nothing affordable | teaches the loop early; the Start button is always available.
+- RULING: SAVE-1 | `toEnvelope` leaves `savedAt` empty because the engine has no clock; the client stamps `savedAt` in both the envelope and the summary | ARCH-1.
+- RULING: SAVE-2 | `fromJSON` of a `shift` or `interrogation` save rewinds to `briefing` using shiftScoreStart, shiftCashStart and shiftDemeritLog; a `fired` save is refused ("That career is over") | continue reopens at the start of the shift.
+- RULING: ARCH-8 | the bot heads for a pump when fuel < 2 x fuelLowAt (40) rather than exactly fuelLowAt | at 20 it often could not reach a pump.
+- RULING: DISPATCH | the dispatcher addresses the player as unit 7 in text and voice | the generated voice lines say "Unit seven".

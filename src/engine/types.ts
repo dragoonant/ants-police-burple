@@ -86,6 +86,8 @@ export interface Civilian extends Car {
   colour: number;      // 0..n
   kind: 'car' | 'van' | 'pickup';
   stopped: number;     // seconds stopped (waiting at a blocked lane)
+  plan: number;        // added: committed turn at the next intersection: -2 undecided, -1 left, 0 straight, 1 right (TRF-1)
+  hold: number;        // added: seconds a hit civilian stays stopped (TRF-2)
   hit: boolean;        // already cost a demerit this collision
 }
 
@@ -111,6 +113,8 @@ export interface Offender extends Car {
   hitsLeft: number;    // wanted only: rams or shots left before disabled
   ramCooldown: number;
   fleeing: boolean;
+  plan: number;        // added: committed turn at the next intersection: -2 undecided, -1 left, 0 straight, 1 right
+  fleeRolled: boolean; // added: the OFF-5 flee roll has been made once for this speeder
 }
 
 export interface Bullet { id: number; x: number; y: number; vx: number; vy: number; life: number }
@@ -182,6 +186,7 @@ export interface GameState {
   shiftCashStart: number;
   shiftDemeritLog: DemeritReason[];
   stats: Stats;
+  shiftStats: { tickets: number; arrests: number; bonusTickets: number };   // added: per-shift counters for the ShiftReport
 }
 
 export type GameEvent =

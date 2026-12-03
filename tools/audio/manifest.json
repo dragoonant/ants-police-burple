@@ -1,0 +1,57 @@
+{
+  "_comment": "Every generated sound. sfx: Stable Audio Open through the Audio Studio (several takes per frequent sound, rule 35); music: ACE-Step; voice: Qwen voice design (dispatcher). Prompts describe the mechanism, never a brand. 'takes' = how many files to keep; 'loop' = the client loops it.",
+  "sfx": [
+    { "name": "siren-wail", "takes": 2, "seconds": 8, "loop": true, "prompt": "a police car siren wailing up and down, steady loop, recorded close, no music, no voices" },
+    { "name": "engine-idle", "takes": 1, "seconds": 6, "loop": true, "prompt": "a sedan engine idling smoothly, steady loop, recorded from inside the car, no music, no voices" },
+    { "name": "engine-run", "takes": 1, "seconds": 6, "loop": true, "prompt": "a sedan engine at steady cruising speed, smooth constant tone, recorded from inside the car, no music, no voices" },
+    { "name": "skid", "takes": 3, "seconds": 2, "prompt": "car tyres screeching briefly on asphalt, short skid, no music, no voices" },
+    { "name": "crash-building", "takes": 3, "seconds": 2, "prompt": "a car thumping into a concrete wall, dull heavy impact with a short metallic rattle, no music, no voices" },
+    { "name": "crash-car", "takes": 3, "seconds": 2, "prompt": "two cars bumping together, metal crunch and a short glass tinkle, no music, no voices" },
+    { "name": "bump-prop", "takes": 3, "seconds": 1.5, "prompt": "a car knocking over a metal post, short clang and scrape, no music, no voices" },
+    { "name": "honk", "takes": 3, "seconds": 1.5, "prompt": "a loud car horn honking twice, no music, no voices" },
+    { "name": "litter", "takes": 2, "seconds": 1.2, "prompt": "a paper bag and a can tossed out of a car window landing on asphalt, no music, no voices" },
+    { "name": "ticket", "takes": 3, "seconds": 1.5, "prompt": "a bright two-note confirmation chime with a paper tear, cheerful, no music, no voices" },
+    { "name": "demerit", "takes": 2, "seconds": 1.5, "prompt": "a low electronic buzzer, two short harsh beeps, no music, no voices" },
+    { "name": "pump", "takes": 1, "seconds": 6, "loop": true, "prompt": "a fuel pump filling a car tank, steady liquid flow with a mechanical hum, loop, no music, no voices" },
+    { "name": "donut", "takes": 2, "seconds": 1.5, "prompt": "a cheerful shop doorbell ding with a paper bag rustle, no music, no voices" },
+    { "name": "gunshot", "takes": 3, "seconds": 1.2, "prompt": "a single pistol shot outdoors with a short echo, sharp and loud, no music, no voices" },
+    { "name": "hit-metal", "takes": 3, "seconds": 1, "prompt": "a bullet striking a car body, sharp metallic ping, no music, no voices" },
+    { "name": "apb", "takes": 2, "seconds": 2, "prompt": "a two-tone police radio alert followed by a short squelch burst, no music, no voices" },
+    { "name": "arrest", "takes": 2, "seconds": 1.5, "prompt": "handcuffs clicking shut twice, close, no music, no voices" },
+    { "name": "tap", "takes": 3, "seconds": 0.8, "prompt": "a firm single knuckle rap on a wooden desk, close, no music, no voices" },
+    { "name": "knock", "takes": 2, "seconds": 1.2, "prompt": "a door handle rattling and a knock on an office door, no music, no voices" },
+    { "name": "confession", "takes": 1, "seconds": 2, "prompt": "a rubber stamp slammed on paper and a pen signing, no music, no voices" },
+    { "name": "lawyer", "takes": 1, "seconds": 2, "prompt": "a briefcase clicking open and papers shuffled, no music, no voices" },
+    { "name": "shift-bell", "takes": 1, "seconds": 2, "prompt": "an old factory shift bell ringing once, no music, no voices" },
+    { "name": "ui", "takes": 3, "seconds": 0.6, "prompt": "a soft plastic button click on a car radio console, no music, no voices" },
+    { "name": "purchase", "takes": 2, "seconds": 1.5, "prompt": "a cash register drawer opening and coins dropping, no music, no voices" },
+    { "name": "fuel-low", "takes": 1, "seconds": 1.2, "prompt": "a single soft dashboard warning chime, no music, no voices" },
+    { "name": "disabled", "takes": 1, "seconds": 2.5, "prompt": "a car engine sputtering and dying with steam hissing, no music, no voices" },
+    { "name": "splash", "takes": 2, "seconds": 1.5, "prompt": "a car driving through a shallow pool of water, big splash, no music, no voices" }
+  ],
+  "music": [
+    { "name": "title", "duration": 90, "bpm": 96, "key": "F major", "prompt": "warm laid-back instrumental, clean electric guitar with chorus, round synth bass, soft brushed drums, sunny late-afternoon feel, cinematic police-show opening, no vocals" },
+    { "name": "patrol", "duration": 150, "bpm": 104, "key": "G major", "loop": true, "prompt": "relaxed driving groove, funky clean guitar, electric piano chords, steady drums with light hi-hats, warm bass, upbeat and easy, instrumental, no vocals" },
+    { "name": "pursuit", "duration": 110, "bpm": 140, "key": "D minor", "loop": true, "prompt": "fast tense chase theme, driving bass, pulsing synth arpeggios, punchy drums, brass stabs, urgent, instrumental, no vocals" },
+    { "name": "shop", "duration": 80, "bpm": 92, "key": "C major", "loop": true, "prompt": "cheerful laid-back garage radio tune, bright electric piano, light drums, whistling synth lead, instrumental, no vocals" },
+    { "name": "shift-end", "duration": 14, "bpm": 100, "key": "F major", "prompt": "a short warm triumphant sting, brass and electric guitar resolving on a major chord, instrumental, no vocals" },
+    { "name": "fired", "duration": 16, "bpm": 70, "key": "D minor", "prompt": "a short sad trombone and muted trumpet sting with a slow walking bass, deflated ending, instrumental, no vocals" }
+  ],
+  "voice": {
+    "model": "qwen-design",
+    "instruct": "a calm, brisk female police dispatcher in her forties, mid-pitched, clear diction, slight radio compression, unhurried",
+    "lines": [
+      { "name": "shift-litterbug", "text": "Unit seven, morning. Quota today: litterbugs. Light them up and write them up." },
+      { "name": "shift-speeder", "text": "Unit seven, your quota today is speeders. Watch the boulevards." },
+      { "name": "shift-hitchhiker", "text": "Unit seven, quota today: hitchhikers. Check the corners, be polite." },
+      { "name": "shift-drunk", "text": "Unit seven, quota today: impaired drivers. Look for the weavers." },
+      { "name": "shift-honker", "text": "Unit seven, quota today is noise complaints. Find the honkers." },
+      { "name": "quota-met", "text": "Unit seven, that's your quota. Nice work. Keep rolling for bonus." },
+      { "name": "apb", "text": "All units, all points bulletin. Wanted driver in your sector, dark red muscle car. Stop and detain." },
+      { "name": "fuel-low", "text": "Unit seven, you're running low on fuel. Find a pump." },
+      { "name": "shift-end", "text": "Unit seven, end of shift. Bring it in." },
+      { "name": "fired", "text": "Unit seven, report to the chief's office. Turn in your badge." },
+      { "name": "arrest", "text": "Copy that, unit seven. Suspect in custody." }
+    ]
+  }
+}
