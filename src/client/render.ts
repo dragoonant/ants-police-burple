@@ -4,7 +4,7 @@ import type { Camera } from './camera';
 import { overlaps } from './camera';
 import type { Fx } from './fx';
 import { P } from './palette';
-import { sprites } from './sprites';
+import { sprites, artImage } from './sprites';
 
 const patterns = new Map<string, CanvasPattern>();
 let patVersion = -1;
@@ -254,6 +254,17 @@ function drawPlayer(ctx: CanvasRenderingContext2D, s: GameState, now: number): v
 // ---------- title key art: a boulevard at golden hour ----------
 export function drawTitleArt(ctx: CanvasRenderingContext2D, w: number, h: number, t: number): void {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const key = artImage(w > h * 1.15 ? 'title-key-art-wide' : 'title-key-art');
+  if (key) {
+    // cover-fit, anchored a little above centre so the cruiser stays clear of the buttons
+    const k = Math.max(w / key.width, h / key.height);
+    const dw = key.width * k, dh = key.height * k;
+    ctx.drawImage(key, (w - dw) / 2, (h - dh) * 0.35, dw, dh);
+    const g = ctx.createLinearGradient(0, h * 0.4, 0, h);
+    g.addColorStop(0, 'rgba(16,40,44,0)'); g.addColorStop(0.45, 'rgba(16,40,44,0.55)'); g.addColorStop(1, 'rgba(16,40,44,0.9)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    return;
+  }
   const hor = h * 0.46;
   const sky = ctx.createLinearGradient(0, 0, 0, hor);
   sky.addColorStop(0, '#f2b48a'); sky.addColorStop(0.55, '#f8d3a0'); sky.addColorStop(1, '#fbe6bf');

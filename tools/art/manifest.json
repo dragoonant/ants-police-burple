@@ -197,28 +197,28 @@
       "frame": "cutout",
       "aspect": "1:1",
       "px": 48,
-      "prompt": "a top-down view of one crumpled plain unprinted brown paper bag next to one crushed plain unlabelled silver drink can, no logos, no lettering"
+      "prompt": "a top-down view of one crumpled blank brown paper bag beside one crushed blank silver drink can, both completely plain with no print, no logos, no lettering, no labels"
     },
     {
       "name": "asphalt",
       "frame": "tile",
       "aspect": "1:1",
       "px": 256,
-      "prompt": "dark warm grey asphalt road surface with fine uniform aggregate, slightly sun-faded, no cracks, no markings, no tyre tracks"
+      "prompt": "seamless top-down texture of dark charcoal grey asphalt road surface, fine black and grey aggregate, matte, evenly lit, no cracks, no markings, no tyre tracks, no shadows"
     },
     {
       "name": "sidewalk",
       "frame": "tile",
       "aspect": "1:1",
       "px": 256,
-      "prompt": "a dense regular grid of many small square pale warm concrete paving slabs, at least eight slabs across, thin straight joint lines, seamless pattern"
+      "prompt": "seamless top-down texture of pale warm concrete paving, a regular grid of exactly four by four large square slabs filling the frame edge to edge, thin straight dark joint lines, evenly lit, no shadows"
     },
     {
       "name": "grass",
       "frame": "tile",
       "aspect": "1:1",
       "px": 256,
-      "prompt": "dry sunlit lawn grass, yellow-green"
+      "prompt": "seamless top-down texture of short dry sunlit lawn grass, yellow-green, fine uniform blades, evenly lit, no perspective, no patches, no shadows"
     },
     {
       "name": "sand",
@@ -267,7 +267,7 @@
       "frame": "tile",
       "aspect": "1:1",
       "px": 256,
-      "prompt": "white painted flat roof with solar panels in a grid"
+      "prompt": "pale grey gravel ballast on a flat commercial roof, fine even stone texture, seamless, no fittings, no panels"
     },
     {
       "name": "roof-5",
@@ -337,14 +337,14 @@
       "frame": "full",
       "aspect": "9:16",
       "px": 1080,
-      "prompt": "a white police patrol sedan with a navy stripe and a red and blue roof light bar parked at an angle on a wide empty boulevard in a sun-bleached southwestern American city at golden hour, palm trees and low stucco strip malls with terracotta roofs behind, long soft shadows, warm haze, the sky fading from amber to pale turquoise, cinematic still, realistic, deep shadows, wordless and untitled, full-bleed"
+      "prompt": "a white police patrol sedan with a navy stripe and a red and blue roof light bar parked at an angle on a wide empty boulevard in a sun-bleached southwestern American city at golden hour, palm trees and low stucco strip malls with terracotta roofs behind, long soft shadows, warm haze, the sky fading from amber to pale turquoise, cinematic still, realistic, deep shadows, no text, no signage, no lettering, no logos anywhere, wordless and untitled, full-bleed"
     },
     {
       "name": "title-key-art-wide",
       "frame": "full",
       "aspect": "16:9",
       "px": 1920,
-      "prompt": "a white police patrol sedan with a navy stripe and a red and blue roof light bar parked at an angle on a wide empty boulevard in a sun-bleached southwestern American city at golden hour, palm trees and low stucco strip malls with terracotta roofs behind, long soft shadows, warm haze, the sky fading from amber to pale turquoise, cinematic still, realistic, deep shadows, wordless and untitled, full-bleed"
+      "prompt": "a white police patrol sedan with a navy stripe and a red and blue roof light bar parked at an angle on a wide empty boulevard in a sun-bleached southwestern American city at golden hour, palm trees and low stucco strip malls with terracotta roofs behind, long soft shadows, warm haze, the sky fading from amber to pale turquoise, cinematic still, realistic, deep shadows, no text, no signage, no lettering, no logos anywhere, wordless and untitled, full-bleed"
     }
   ]
 }

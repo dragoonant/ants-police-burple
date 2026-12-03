@@ -1,17 +1,17 @@
 {
   "cruiser": {
     "file": "art/cruiser.webp",
-    "w": 151,
+    "w": 179,
     "h": 300,
     "frame": "cutout",
     "pick": 2
   },
   "civilian-0": {
     "file": "art/civilian-0.webp",
-    "w": 168,
+    "w": 156,
     "h": 280,
     "frame": "cutout",
-    "pick": 0
+    "pick": 1
   },
   "civilian-1": {
     "file": "art/civilian-1.webp",
@@ -36,10 +36,10 @@
   },
   "civilian-4": {
     "file": "art/civilian-4.webp",
-    "w": 151,
+    "w": 162,
     "h": 280,
     "frame": "cutout",
-    "pick": 0
+    "pick": 2
   },
   "civilian-5": {
     "file": "art/civilian-5.webp",
@@ -183,10 +183,10 @@
   },
   "litter": {
     "file": "art/litter.webp",
-    "w": 48,
-    "h": 29,
+    "w": 46,
+    "h": 48,
     "frame": "cutout",
-    "pick": 3
+    "pick": 0
   },
   "asphalt": {
     "file": "art/asphalt.webp",
@@ -200,7 +200,7 @@
     "w": 256,
     "h": 256,
     "frame": "tile",
-    "pick": 2
+    "pick": 3
   },
   "grass": {
     "file": "art/grass.webp",
@@ -333,6 +333,6 @@
     "w": 1920,
     "h": 1097,
     "frame": "full",
-    "pick": 3
+    "pick": 0
   }
 }

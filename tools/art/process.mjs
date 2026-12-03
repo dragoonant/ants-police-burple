@@ -34,7 +34,29 @@ function keyFloodFill(data, w, h, tol, erode) {
     seen[p] = 1; data[i + 3] = 0;
     stack.push([x + 1, y, r, g, b], [x - 1, y, r, g, b], [x, y + 1, r, g, b], [x, y - 1, r, g, b]);
   }
-  // erode the edge by `erode` pixels (kills the white fringe left by the key colour), then feather one pixel
+  return finishKey(data, seen, w, h, erode);
+}
+
+function keyChroma(data, w, h, erode) {
+  // Green screen: a pixel is background when green clearly dominates red and blue, at any brightness (so cast shadows go too).
+  const n = w * h;
+  const seen = new Uint8Array(n);
+  for (let p = 0; p < n; p++) {
+    const i = p * 4, r = data[i], g = data[i + 1], b = data[i + 2];
+    const m = Math.max(r, b);
+    if (g > 40 && g > m * 1.25 && g - m > 25) { seen[p] = 1; data[i + 3] = 0; }
+  }
+  // despill: a kept pixel never keeps more green than its red or blue (kills the green fringe and glass tint)
+  for (let p = 0; p < n; p++) {
+    if (seen[p]) continue;
+    const i = p * 4, m = Math.max(data[i], data[i + 2]);
+    if (data[i + 1] > m) data[i + 1] = m;
+  }
+  return finishKey(data, seen, w, h, erode);
+}
+
+function finishKey(data, seen, w, h, erode) {
+  // erode the edge by `erode` pixels (kills the fringe left by the key colour), then feather one pixel
   let keyed = seen;
   for (let e = 0; e < erode; e++) {
     const next = new Uint8Array(keyed);
@@ -65,7 +87,7 @@ for (const a of manifest.assets) {
   const dest = path.join(OUT, `${a.name}.webp`);
   if (a.frame === 'cutout') {
     const { data, info } = await img.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-    const keyed = keyFloodFill(data, info.width, info.height, pick.tol ?? 60, pick.erode ?? 1);
+    const keyed = a.bg === 'green' ? keyChroma(data, info.width, info.height, pick.erode ?? 1) : keyFloodFill(data, info.width, info.height, pick.tol ?? 60, pick.erode ?? 1);
     const pad = Math.round((pick.pad ?? 0.04) * a.px);
     await sharp(keyed, { raw: { width: info.width, height: info.height, channels: 4 } })
       .trim({ threshold: 8 })

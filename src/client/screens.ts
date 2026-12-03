@@ -2,6 +2,7 @@
 import { query, type DemeritReason, type GameState, type Interrogation, type ShiftReport, type UpgradeId, type Wanted } from '../engine';
 import type { Settings, TouchMode } from './input';
 import { ago, peek, type SaveInfo } from './storage';
+import { artImage } from './sprites';
 
 export type ScreenName = 'none' | 'title' | 'howto' | 'briefing' | 'shift' | 'pause' | 'interrogation' | 'result' | 'shiftEnd' | 'shop' | 'fired';
 export interface ResultData { wanted: Wanted; result: 'confessed' | 'lawyer'; score: number; cash: number }
@@ -273,7 +274,9 @@ export async function copyText(t: string): Promise<boolean> {
 }
 
 /** Procedural mugshot placeholder, keyed by portrait index. */
-export function mugshot(portrait: number): HTMLCanvasElement {
+export function mugshot(portrait: number): HTMLElement {
+  const photo = artImage(`mugshot-${((portrait % 8) + 8) % 8}`);
+  if (photo) { const im = new Image(); im.className = 'mug'; im.alt = ''; im.draggable = false; im.src = photo.src; return im; }
   const cv = document.createElement('canvas'); cv.className = 'mug';
   const dpr = Math.min(2, window.devicePixelRatio || 1), W = 120, H = 150;
   cv.width = W * dpr; cv.height = H * dpr;

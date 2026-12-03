@@ -192,14 +192,70 @@ function build(): void {
   });
 }
 
+
+// ---------- generated art (M3): public/art/index.json, same names as the stand-ins ----------
+interface ArtEntry { file: string; w: number; h: number; frame: 'cutout' | 'tile' | 'full' }
+const images = new Map<string, HTMLImageElement>();
+let artIndex: Record<string, ArtEntry> = {};
+/** Names drawn nose-up in the art; the renderer wants them facing east. */
+const ROTATE = /^(cruiser|civilian-|van$|pickup$|offender-|pedestrian-)/;
+/** Repeat length in metres for generated tiles (the stand-ins repeat every 4 m). */
+const TILE_M: Record<string, number> = { asphalt: 6, grass: 6, sand: 6, sidewalk: 3 };
+/** Generated images that read worse than the stand-in at game scale (the model draws grass as a radial close-up). */
+const SKIP = new Set(['grass']);
+
+async function loadArt(): Promise<void> {
+  try {
+    const res = await fetch('./art/index.json', { cache: 'force-cache' });
+    if (!res.ok) return;
+    artIndex = (await res.json()) as Record<string, ArtEntry>;
+  } catch { return; }
+  await Promise.all(Object.entries(artIndex).map(([name, e]) => new Promise<void>((resolve) => {
+    const img = new Image();
+    img.onload = () => { images.set(name, img); resolve(); };
+    img.onerror = () => resolve();
+    img.src = './' + e.file;
+  })));
+}
+
+/** Redraw every stand-in that has a generated image, at the current pixel density. */
+function applyArt(): void {
+  for (const [name, img] of images) {
+    const e = artIndex[name];
+    const dims = DIMS[name];
+    if (!e || !dims || e.frame === 'full' || SKIP.has(name)) continue;
+    const [w, h] = dims;
+    const cv = document.createElement('canvas');
+    cv.width = Math.max(2, Math.ceil(w * ppm)); cv.height = Math.max(2, Math.ceil(h * ppm));
+    const c = cv.getContext('2d')!;
+    if (e.frame === 'tile') {
+      const m = TILE_M[name] ?? w;
+      if (m !== w) { DIMS[name] = [m, m]; cv.width = Math.ceil(m * ppm); cv.height = Math.ceil(m * ppm); }
+      c.drawImage(img, 0, 0, cv.width, cv.height);
+    } else if (ROTATE.test(name) && img.height > img.width) {
+      // portrait cutout, nose up -> rotate a quarter turn so the nose points +x
+      const k = Math.min(cv.width / img.height, cv.height / img.width);
+      c.translate(cv.width / 2, cv.height / 2); c.rotate(Math.PI / 2);
+      c.drawImage(img, -img.width * k / 2, -img.height * k / 2, img.width * k, img.height * k);
+    } else {
+      const k = Math.min(cv.width / img.width, cv.height / img.height);
+      c.drawImage(img, (cv.width - img.width * k) / 2, (cv.height - img.height * k) / 2, img.width * k, img.height * k);
+    }
+    store.set(name, cv);
+  }
+}
+
+/** A generated full-frame image (mugshots, title key art) or null while the stand-ins are in use. */
+export function artImage(name: string): HTMLImageElement | null { return images.get(name) ?? null; }
+
 export const sprites = {
-  ready: Promise.resolve() as Promise<void>,
+  ready: loadArt().then(() => { if (store.size) { applyArt(); version++; } }),
   get version() { return version; },
   /** Rebuild for a device pixel ratio. M3 replaces `build` with an image loader behind the same names. */
   rebuild(dpr: number): void {
     const next = Math.min(3, Math.max(1, dpr));
     if (store.size && next * 24 === ppm) return;
-    ppm = next * 24; build(); version++;
+    ppm = next * 24; build(); applyArt(); version++;
   },
   get(name: string): CanvasImageSource {
     const s = store.get(name) ?? store.get('asphalt');
