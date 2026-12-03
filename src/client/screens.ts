@@ -4,7 +4,7 @@ import type { Settings, TouchMode } from './input';
 import { ago, peek, type SaveInfo } from './storage';
 import { artImage } from './sprites';
 
-export type ScreenName = 'none' | 'title' | 'howto' | 'briefing' | 'shift' | 'pause' | 'interrogation' | 'result' | 'shiftEnd' | 'shop' | 'fired';
+export type ScreenName = 'none' | 'title' | 'howto' | 'settings' | 'briefing' | 'shift' | 'pause' | 'interrogation' | 'result' | 'shiftEnd' | 'shop' | 'fired';
 export interface ResultData { wanted: Wanted; result: 'confessed' | 'lawyer'; score: number; cash: number }
 
 export interface ScreenApi {
@@ -12,6 +12,10 @@ export interface ScreenApi {
   newShift(): void; continueSave(): void; discardSave(): void;
   startShift(): void; resume(): void; quit(): void; pause(): void;
   settings(): Settings; setSettings(s: Settings): void;
+  /** True when the browser offers vibration; the Vibration setting is hidden otherwise. */
+  hapticsSupported(): boolean;
+  /** The browser's deferred install prompt, or null when it is not installable right now. */
+  install(): (() => void) | null;
   interrogationTap(): void; continuePatrol(): void;
   enterShop(): void; buy(id: UpgradeId): { ok: boolean; reason?: string };
   leaveShop(): void; newCareer(): void;
@@ -87,6 +91,7 @@ export class Screens {
     switch (name) {
       case 'title': card = this.title(); break;
       case 'howto': card = this.howTo(); break;
+      case 'settings': card = this.settingsCard(); break;
       case 'briefing': if (s) card = this.briefing(s); break;
       case 'pause': card = this.pausing(); break;
       case 'interrogation': if (s?.interrogation) card = this.interrogation(s.interrogation); break;
@@ -133,8 +138,40 @@ export class Screens {
     } else {
       col.append(btn('NEW SHIFT', () => { if (info.kind === 'ok') { this.titleConfirm = true; this.rerender(); } else this.api.newShift(); }, info.kind === 'ok' ? '' : 'primary'));
       col.append(btn('HOW TO PLAY', () => this.show('howto')));
+      col.append(btn('SETTINGS', () => this.show('settings')));
+      const inst = this.api.install();
+      if (inst) { const b = btn('INSTALL', () => inst()); b.append(h('small', '', 'Add to the home screen, play offline')); col.append(b); }
     }
     c.append(col);
+    return c;
+  }
+
+  /** The settings rows shared by the pause card and the title's settings card. */
+  private settingRows(): HTMLElement[] {
+    const st = this.api.settings();
+    const rows: HTMLElement[] = [];
+    const seg = h('div', 'seg');
+    for (const m of ['auto', 'on', 'off'] as TouchMode[]) {
+      seg.append(btn(m === 'auto' ? 'Auto' : m === 'on' ? 'On' : 'Off', () => { this.api.setSettings({ ...this.api.settings(), touch: m }); this.rerender(); }, m === st.touch ? 'sel' : ''));
+    }
+    rows.push(h('div', 'setting', '', [h('span', '', 'Touch controls'), seg]));
+    const toggle = (label: string, key: 'autoGas' | 'sfx' | 'music' | 'haptics') => {
+      const s = h('div', 'seg');
+      for (const on of [true, false]) s.append(btn(on ? 'On' : 'Off', () => { this.api.setSettings({ ...this.api.settings(), [key]: on }); this.rerender(); }, on === st[key] ? 'sel' : ''));
+      rows.push(h('div', 'setting', '', [h('span', '', label), s]));
+    };
+    toggle('Auto-gas', 'autoGas');
+    toggle('Sound', 'sfx');
+    toggle('Music', 'music');
+    if (this.api.hapticsSupported()) toggle('Vibration', 'haptics');
+    return rows;
+  }
+
+  private settingsCard(): HTMLElement {
+    const c = h('div', 'wide');
+    c.append(h('h2', '', 'SETTINGS'), ...this.settingRows());
+    c.append(h('p', 'lead', 'Sound and music start after your first tap; the browser asks for that.'));
+    c.append(btn('BACK', () => this.show('title'), 'primary'));
     return c;
   }
 
@@ -168,23 +205,7 @@ export class Screens {
 
   private pausing(): HTMLElement {
     const c = h('div', 'wide');
-    c.append(h('h2', '', 'PAUSED'));
-    const st = this.api.settings();
-    const seg = h('div', 'seg');
-    for (const m of ['auto', 'on', 'off'] as TouchMode[]) {
-      const b = btn(m === 'auto' ? 'Auto' : m === 'on' ? 'On' : 'Off', () => { this.api.setSettings({ ...this.api.settings(), touch: m }); this.rerender(); }, m === st.touch ? 'sel' : '');
-      seg.append(b);
-    }
-    c.append(h('div', 'setting', '', [h('span', '', 'Touch controls'), seg]));
-    const seg2 = h('div', 'seg');
-    for (const on of [true, false]) seg2.append(btn(on ? 'On' : 'Off', () => { this.api.setSettings({ ...this.api.settings(), autoGas: on }); this.rerender(); }, on === st.autoGas ? 'sel' : ''));
-    c.append(h('div', 'setting', '', [h('span', '', 'Auto-gas'), seg2]));
-    const seg3 = h('div', 'seg');
-    for (const on of [true, false]) seg3.append(btn(on ? 'On' : 'Off', () => { this.api.setSettings({ ...this.api.settings(), sfx: on }); this.rerender(); }, on === st.sfx ? 'sel' : ''));
-    c.append(h('div', 'setting', '', [h('span', '', 'Sound'), seg3]));
-    const seg4 = h('div', 'seg');
-    for (const on of [true, false]) seg4.append(btn(on ? 'On' : 'Off', () => { this.api.setSettings({ ...this.api.settings(), music: on }); this.rerender(); }, on === st.music ? 'sel' : ''));
-    c.append(h('div', 'setting', '', [h('span', '', 'Music'), seg4]));
+    c.append(h('h2', '', 'PAUSED'), ...this.settingRows());
     c.append(btn('RESUME', () => this.api.resume(), 'primary'), btn('QUIT TO TITLE', () => this.api.quit()));
     return c;
   }

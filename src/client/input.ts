@@ -2,13 +2,13 @@
 import type { Input } from '../engine';
 
 export type TouchMode = 'auto' | 'on' | 'off';
-export interface Settings { touch: TouchMode; autoGas: boolean; sfx: boolean; music: boolean }
+export interface Settings { touch: TouchMode; autoGas: boolean; sfx: boolean; music: boolean; haptics: boolean }
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const STEER_RANGE = 60;
 
 export class Controls {
-  settings: Settings = { touch: 'auto', autoGas: false, sfx: true, music: true };
+  settings: Settings = { touch: 'auto', autoGas: false, sfx: true, music: true, haptics: true };
   onPause: () => void = () => {};
   onConfirm: () => void = () => {};
   /** Overrides from window.__rb.setInput; a defined key wins over every device. */

@@ -6,6 +6,8 @@ In the family of the 1987 arcade police game A.P.B.; this is an original work by
 
 Play: https://dragoonant.github.io/ants-police-burple/
 
+Install it: on a phone, open the link and use the browser's Add to Home Screen (the title shows INSTALL where the browser offers a prompt). Sound starts after the first tap. Settings (touch controls, auto-gas, sound, music, vibration) are on the title screen and the pause card.
+
 ## Controls
 | Action | Touch | Keyboard | Gamepad |
 |---|---|---|---|

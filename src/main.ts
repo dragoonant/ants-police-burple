@@ -16,6 +16,7 @@ import { drawHud, hudTopInset, type HudLayout } from './client/hud';
 import { Screens, type ResultData, type ScreenApi, type ScreenName } from './client/screens';
 import * as store from './client/storage';
 import { GameAudio } from './client/audio';
+import { Haptics } from './client/haptics';
 import { setButtonSound } from './client/screens';
 import tuning from './data/tuning.json';
 
@@ -32,13 +33,31 @@ const cam = new Camera();
 const fx = new Fx();
 const controls = new Controls(ui);
 const audio = new GameAudio();
+const haptics = new Haptics();
 setButtonSound(() => audio.ui());
 let lastInput: Input = { steer: 0, throttle: 0, brake: 0, siren: false, fire: false };
 controls.setSettings(store.loadSettings());
 audio.setSettings({ sfx: controls.settings.sfx, music: controls.settings.music });
+haptics.enabled = controls.settings.haptics;
+
+// ---------- install (UI-11) ----------
+// The browser hands us its install prompt; the title shows INSTALL while we hold one.
+type InstallPrompt = Event & { prompt(): Promise<unknown> };
+let installPrompt: InstallPrompt | null = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e as InstallPrompt; if (!game) screens.rerender(); });
+addEventListener('appinstalled', () => { installPrompt = null; if (!game) screens.rerender(); });
+function registerServiceWorker(): void {
+  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
+  if (window.top !== window) return;                       // embedded (the Artifact frame refuses workers)
+  if (/(^|\.)claude\.ai$/.test(location.hostname)) return;
+  const secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (!secure) return;
+  navigator.serviceWorker.register('./sw.js').catch(() => undefined);
+}
 
 let game: GameState | null = null;
 let showHowTo = false;
+let showSettings = false;
 let paused = false;
 let hidden = false;
 let hold: ResultData | null = null;      // interrogation result card, stepping stays frozen until the button
@@ -67,7 +86,7 @@ addEventListener('orientationchange', () => setTimeout(fit, 60));
 
 // ---------- screen state machine ----------
 function screen(): ScreenName {
-  if (!game) return showHowTo ? 'howto' : 'title';
+  if (!game) return showHowTo ? 'howto' : showSettings ? 'settings' : 'title';
   if (hold) return 'result';
   if (paused) return 'pause';
   switch (game.phase) {
@@ -91,9 +110,11 @@ const screens = new Screens(ui, {
   startShift() { if (!game) return; handle(startShift(game)); store.write(game); sync(); },
   resume() { paused = false; sync(); },
   pause() { if (screen() === 'shift') { paused = true; sync(); } },
-  quit() { game = null; paused = false; hold = null; showHowTo = false; fx.reset(); sync(); },
+  quit() { game = null; paused = false; hold = null; showHowTo = false; showSettings = false; fx.reset(); sync(); },
   settings: () => controls.settings,
-  setSettings(s) { controls.setSettings(s); store.saveSettings(s); audio.setSettings({ sfx: s.sfx, music: s.music }); },
+  setSettings(s) { controls.setSettings(s); store.saveSettings(s); audio.setSettings({ sfx: s.sfx, music: s.music }); haptics.enabled = s.haptics; },
+  hapticsSupported: () => haptics.supported,
+  install: () => installPrompt ? () => { const p = installPrompt; installPrompt = null; void p?.prompt().catch(() => undefined); screens.rerender(); } : null,
   interrogationTap() { if (game && game.phase === 'interrogation' && !hold) handle(interrogationTap(game)); },
   continuePatrol() { hold = null; sync(); },
   enterShop() { if (game) { handle(enterShop(game)); sync(); } },
@@ -104,11 +125,16 @@ const screens = new Screens(ui, {
 } satisfies ScreenApi);
 // the title's HOW TO PLAY button and BACK use screens.show directly; mirror that into the flag
 const origShow = screens.show.bind(screens);
-screens.show = (n, d) => { if (n === 'howto') showHowTo = true; if (n === 'title') showHowTo = false; origShow(n, d); };
+screens.show = (n, d) => {
+  if (n === 'howto') showHowTo = true;
+  if (n === 'settings') showSettings = true;
+  if (n === 'title') { showHowTo = false; showSettings = false; }
+  origShow(n, d);
+};
 
 function newGame(): void {
   game = createGame((Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0);
-  paused = false; hold = null; showHowTo = false; fx.reset(); cam.snap(); sync();
+  paused = false; hold = null; showHowTo = false; showSettings = false; fx.reset(); cam.snap(); sync();
 }
 function sync(): void {
   const n = screen();
@@ -122,6 +148,7 @@ function handle(evs: GameEvent[]): void {
   if (!evs.length || !game) return;
   fx.handle(evs, game);
   audio.handle(evs, game);
+  haptics.handle(evs);
   for (const e of evs) {
     events.push(e);
     if (e.t === 'shiftEnd') store.write(game);
@@ -177,7 +204,7 @@ function frame(t: number): void {
 }
 
 function draw(): void {
-  if (!game || screen() === 'title' || screen() === 'howto') {
+  if (!game || screen() === 'title' || screen() === 'howto' || screen() === 'settings') {
     drawTitleArt(ctx, canvas.width, canvas.height, clockNow);
     return;
   }
@@ -226,4 +253,5 @@ void Promise.all([
   document.fonts?.load('400 16px "Barlow"'), document.fonts?.load('600 16px "Barlow"'),
 ]).catch(() => undefined).then(() => {
   fit(); sync(); last = performance.now(); requestAnimationFrame(frame);
+  registerServiceWorker();
 });

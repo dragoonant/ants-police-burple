@@ -103,6 +103,9 @@ Coordinates: metres, +x east, +y south (screen space). Heading 0 = east, pi/2 = 
 - **UI-8** The world is drawn from `state` and the events: floating texts for tickets and demerits, siren light bar alternating red/blue from `player.sirenTime`, pullover meter arc over the offender being talked down, broken props, litter, skid marks optional.
 - **UI-9** Stand-in art is procedural vector drawing in the palette of `docs/presentation-concept.md`, pre-rendered to offscreen sprites once per device pixel ratio; M3 swaps the sprites for generated images at the same paths without changing the renderer's interface (`sprites.get(name)`).
 
+- **UI-10** Haptics: `navigator.vibrate` on tickets, crashes above 6 m/s, demerits, wanted hits, arrests, commendations, purchases and the firing, one pattern per event batch (the longest wins), short taps no closer than 120 ms. A Vibration setting, shown only where the API exists (iOS has none).
+- **UI-11** Installable: web manifest (standalone, portrait, 192/512/maskable icons) and a service worker that caches the shell, hashed assets (cache first), art and audio (stale while revalidate) and the page (network first). The worker registers only from a production, top-level, secure page that is not on claude.ai; the title shows INSTALL while the browser holds a deferred install prompt. Settings are reachable from the title as well as the pause card.
+
 ## 99. Rulings
 Engine rulings logged while building M1 (2026-12-02). Ids cite the rule they interpret.
 
@@ -140,3 +143,6 @@ Engine rulings logged while building M1 (2026-12-02). Ids cite the rule they int
 - RULING: SAVE-2 | `fromJSON` of a `shift` or `interrogation` save rewinds to `briefing` using shiftScoreStart, shiftCashStart and shiftDemeritLog; a `fired` save is refused ("That career is over") | continue reopens at the start of the shift.
 - RULING: ARCH-8 | the bot heads for a pump when fuel < 2 x fuelLowAt (40) rather than exactly fuelLowAt | at 20 it often could not reach a pump.
 - RULING: DISPATCH | the dispatcher addresses the player as unit 7 in text and voice | the generated voice lines say "Unit seven".
+- RULING: UI-11 | the service worker is skipped inside any frame, on claude.ai hosts, on http other than localhost, and in dev builds | the Artifact frame refuses workers, dev modules must not be cached, and a stale worker is worse than none.
+- RULING: UI-11 | Artifact builds serve the AAC audio under `.mp4` names (same MP4 container, index.json rewritten at publish time); Pages keeps `.m4a` | the Artifact server serves `.mp4` but not `.m4a`; the client reads paths from index.json so it needs no change.
+- RULING: UI-10 | haptics are off for scrapes (crash speed under 6 m/s) and never fire more than one pattern per engine batch | wall scrapes happen every tick; a buzz per tick would be noise, not feedback.
