@@ -2,6 +2,7 @@
 // lane lines), keeps off buildings by sampling ahead, brakes for anything in its corridor, sirens its target,
 // slows to ticket or arrest, and refuels when the tank runs low. Memory is plain numbers so it can live in JSON.
 import tuning from '../data/tuning.json';
+const TICK = tuning.tick;
 import type { City, Direction, GameState, Input, Offender } from './types';
 import { DIR_VEC, LANE_SIDE, laneCoord, nearestRoadIndex, pitch, roadCentre, surfaceAt } from './city';
 import { sirenRange } from './offenders';
@@ -14,10 +15,12 @@ const P = tuning.player;
 const FUEL_BELOW = P.fuelLowAt * 2;   // RULING: the bot heads for a pump at twice fuelLowAt, so it arrives before the tank is dry
 
 export function createMemory(): BotMemory {
-  return { stuck: 0, rev: 0, flip: 1, nodeI: -1, nodeJ: -1, target: -1, refuel: 0, pass: 0 };
+  return { stuck: 0, rev: 0, flip: 1, nodeI: -1, nodeJ: -1, target: -1, refuel: 0, pass: 0, chase: 0, lastHits: -1 };
 }
 
 const IDLE: Input = { steer: 0, throttle: 0, brake: 0, siren: false, fire: false };
+const CHASE_NEAR = 45;   // m: a wanted car this close is worth a go even with the quota open
+const CHASE_MAX = 30;    // s of fruitless chasing before the bot goes back to the quota
 
 function bfsHops(c: City, gi: number, gj: number): number[][] {
   const hops: number[][] = [];
@@ -138,12 +141,17 @@ function navigate(s: GameState, gx: number, gy: number, m: BotMemory, strict: bo
 
 function pickTarget(s: GameState, m: BotMemory): Offender | null {
   const p = s.player, c = s.city;
+  const metQuota = s.quota.done >= s.quota.need;
   if (s.wanted) {
     const w = s.offenders.find((o) => o.id === s.wanted!.id && (o.status === 'loose' || o.status === 'disabled'));
-    if (w) return w;
+    if (w) {
+      // RULING: ARCH-8 | the bot chases the wanted car only once the quota is met or when it is close, and gives up after CHASE_MAX s without landing a hit | a 100 s futile chase cost it whole shifts in the sim.
+      if (w.hitsLeft !== m.lastHits) { m.lastHits = w.hitsLeft; m.chase = 0; }
+      const near = Math.hypot(w.x - p.x, w.y - p.y) < CHASE_NEAR;
+      if (w.status === 'disabled' || ((metQuota || near) && m.chase < CHASE_MAX)) return w;
+    }
   }
   const hops = bfsHops(c, nearestRoadIndex(c, p.x, c.blocksX), nearestRoadIndex(c, p.y, c.blocksY));
-  const metQuota = s.quota.done >= s.quota.need;
   const cost = (o: Offender): number => {
     const h = hops[nearestRoadIndex(c, o.y, c.blocksY)][nearestRoadIndex(c, o.x, c.blocksX)];
     return (h * pitch(c) + 0.3 * Math.hypot(o.x - p.x, o.y - p.y)) * (o.status === 'loose' ? 1 : 0.5);
@@ -222,6 +230,7 @@ export function drive(s: GameState, m: BotMemory): Input {
   } else {
     target = pickTarget(s, m);
     m.target = target ? target.id : -1;
+    if (target && target.kind === 'wanted' && target.status === 'loose') m.chase += TICK; else if (!target || target.kind !== 'wanted') m.chase = Math.max(0, m.chase - TICK * 0.5);
     if (target) { gx = target.x; gy = target.y; } else { gx = c.width / 2; gy = c.height / 2; }
   }
 
@@ -279,7 +288,7 @@ export function drive(s: GameState, m: BotMemory): Input {
     const l = samp(-0.5), r = samp(0.5);
     if (!l && (r || err < 0)) steer = -1;
     else if (!r) steer = 1;
-    else { m.rev = 0.9; m.flip = -m.flip; }
+    else { m.rev = 1.2; m.flip = -m.flip; }
     vdes = Math.min(vdes, 5);
   } else if (p.speed > 0.5) {
     if (samp(-0.5)) steer = Math.max(steer, 0.4);
@@ -324,7 +333,7 @@ export function drive(s: GameState, m: BotMemory): Input {
   // stuck detection
   const waiting = (approachStop && goalDist < 8 && p.fuel < P.fuelMax - 0.5) || (target !== null && target.status !== 'loose' && goalDist < 12);
   if (!waiting && Math.abs(p.speed) < 0.6) m.stuck += dt; else m.stuck = 0;
-  if (m.stuck > 2.2) { m.stuck = 0; m.rev = 1.0; m.flip = -m.flip; }
+  if (m.stuck > 2.2) { m.stuck = 0; m.rev = 1.6; m.flip = -m.flip; }
 
   const dv = vdes - p.speed;
   let throttle = 0, brake = 0;

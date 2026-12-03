@@ -125,12 +125,25 @@ function collideEdge(s: GameState, ev: GameEvent[]): void {
   }
 }
 
+
+/** Wall guidance while scraping: turn the heading toward the wall tangent so the car slides along instead of pinning (CAR-4/5). */
+function guideAlongWall(p: Car, nx: number, ny: number, into: number, dt: number): void {
+  const hx = Math.cos(p.heading), hy = Math.sin(p.heading);
+  const tx = -ny, ty = nx;
+  const sign = hx * tx + hy * ty >= 0 ? 1 : -1;
+  const want = Math.atan2(ty * sign, tx * sign);
+  const diff = wrapAngle(want - p.heading);
+  const maxTurn = E.wallGuideRate * into * dt;
+  p.heading = wrapAngle(p.heading + clamp(diff, -maxTurn, maxTurn));
+}
+
 function collideBuildings(s: GameState, ev: GameEvent[]): void {
   const p = s.player;
   const r = p.width / 2;
   const off = Math.max(0, p.length / 2 - r);
   const ox = Math.cos(p.heading) * off, oy = Math.sin(p.heading) * off;
   let hit = false;
+  let nx = 0, ny = 0;
   const sp = Math.abs(p.speed);
   for (let iter = 0; iter < 2; iter++) {
     for (let k = -1; k <= 1; k += 2) {
@@ -150,13 +163,16 @@ function collideBuildings(s: GameState, ev: GameEvent[]): void {
         } else { dx /= d; dy /= d; depth = r - d; }
         p.x += dx * depth;
         p.y += dy * depth;
+        nx = dx; ny = dy;
         hit = true;
       }
     }
   }
   if (hit) {
-    if (sp >= P.crashMinSpeed) crashEvent(s, 'building', sp, ev);
-    p.speed *= bounceFactor(s);
+    // RULING: CAR-5 | a building hit at crash speed bounces once (bounceFactor); after that, or below crash speed, the car scrapes along the wall losing only the speed component into it | a cruiser pinned nose-first could not slide free; the autopilot lost whole shifts against walls (sim 2026-12-02).
+    const into = Math.abs(Math.cos(p.heading) * nx + Math.sin(p.heading) * ny);
+    if (sp >= P.crashMinSpeed && p.crashCooldown <= 0) { crashEvent(s, 'building', sp, ev); p.speed *= bounceFactor(s); }
+    else { p.speed *= 1 - into * E.wallScrape; guideAlongWall(p, nx, ny, into, tuning.tick); }
   }
 }
 
@@ -176,12 +192,17 @@ function collideProps(s: GameState, ev: GameEvent[]): void {
       if (sp >= P.propBreakSpeed) {
         pr.broken = true;
         crashEvent(s, 'prop', sp, ev);
+        p.speed *= P.propBounceSpeedFactor;
       } else if (d > 1e-6) {
-        p.x += (dx / d) * (need - d);
-        p.y += (dy / d) * (need - d);
-        if (sp >= P.crashMinSpeed) crashEvent(s, 'prop', sp, ev);
+        const nx = dx / d, ny = dy / d;
+        p.x += nx * (need - d);
+        p.y += ny * (need - d);
+        // RULING: CAR-5 | a slow touch on a solid prop scrapes past it like a wall (same wallScrape) instead of halving speed every tick | a cruiser could be pinned on a cactus for good.
+        if (sp >= P.crashMinSpeed && p.crashCooldown <= 0) { crashEvent(s, 'prop', sp, ev); p.speed *= P.propBounceSpeedFactor; }
+        else { const into = Math.abs(Math.cos(p.heading) * nx + Math.sin(p.heading) * ny); p.speed *= 1 - into * E.wallScrape; guideAlongWall(p, nx, ny, into, tuning.tick); }
+      } else {
+        p.speed *= P.propBounceSpeedFactor;
       }
-      p.speed *= P.propBounceSpeedFactor;
       break;
     }
   }

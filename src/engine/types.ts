@@ -147,6 +147,7 @@ export interface ShiftReport {
   arrests: number;
   bonusTickets: number;
   demeritsGained: DemeritReason[];
+  demeritsCleared: number;   // commendation: demerits wiped for meeting the quota (DAY-3)
   timeLeft: number;
   scoreGained: number;
   cashGained: number;
@@ -210,6 +211,7 @@ export type GameEvent =
   | { t: 'chief'; state: 'warn' | 'watching' | 'away' }
   | { t: 'interrogationEnd'; result: 'confessed' | 'lawyer'; score: number; cash: number }
   | { t: 'shiftStart'; day: number; quota: { kind: OffenderKind; need: number } }
+  | { t: 'commendation'; cleared: number; total: number }
   | { t: 'shiftEnd'; report: ShiftReport }
   | { t: 'fired'; demerits: number }
   | { t: 'purchase'; id: UpgradeId; level: number; price: number }

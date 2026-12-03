@@ -105,9 +105,15 @@ export function finishShift(s: GameState, reason: 'time' | 'fuel' | 'fired', ev:
   const fired = reason === 'fired' || s.demerits >= SH.demeritsToFire;
   const met = s.quota.done >= s.quota.need;
   if (reason !== 'fired') s.score += Math.round(s.clock * SH.timeBonusPerSecond) + (met ? SH.quotaBonus : 0);
+  // RULING: DAY-3 | meeting the quota clears quotaClearsDemerits demerits (a commendation) | gives a careful officer a career longer than nine mistakes.
+  let cleared = 0;
+  if (!fired && met) {
+    cleared = Math.min(s.demerits, SH.quotaClearsDemerits);
+    if (cleared > 0) { s.demerits -= cleared; ev.push({ t: 'commendation', cleared, total: s.demerits }); }
+  }
   const report: ShiftReport = {
     day: s.day, quota: { ...s.quota }, quotaMet: met, tickets: s.shiftStats.tickets, arrests: s.shiftStats.arrests,
-    bonusTickets: s.shiftStats.bonusTickets, demeritsGained: [...s.shiftDemeritLog], timeLeft: Math.max(0, s.clock),
+    bonusTickets: s.shiftStats.bonusTickets, demeritsGained: [...s.shiftDemeritLog], demeritsCleared: cleared, timeLeft: Math.max(0, s.clock),
     scoreGained: s.score - s.shiftScoreStart, cashGained: s.cash - s.shiftCashStart, reason: fired ? 'fired' : reason,
   };
   s.report = report;

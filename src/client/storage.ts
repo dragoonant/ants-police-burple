@@ -34,7 +34,12 @@ export function load(): GameState | null {
 
 /** Returns false when the browser refused the write. */
 export function write(state: GameState): boolean {
-  try { localStorage.setItem(save.KEY, JSON.stringify(save.toEnvelope(state))); return true; }
+  try {
+    const env = save.toEnvelope(state);
+    const now = new Date().toISOString();
+    env.savedAt = now; env.summary.savedAt = now;
+    localStorage.setItem(save.KEY, JSON.stringify(env)); return true;
+  }
   catch { blocked = true; return false; }
 }
 

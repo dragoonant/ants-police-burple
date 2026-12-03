@@ -194,6 +194,22 @@ describe('OFF', () => {
 });
 
 describe('DAY', () => {
+  it('DAY-3 meeting the quota clears one demerit as a commendation', () => {
+    const s = freshShift(3);
+    s.demerits = 2; s.quota.done = s.quota.need;
+    const ev = endShift(s, 'time');
+    expect(ev.some((e) => e.t === 'commendation')).toBe(true);
+    expect(s.demerits).toBe(2 - tuning.shift.quotaClearsDemerits);
+    expect(s.report?.demeritsCleared).toBe(tuning.shift.quotaClearsDemerits);
+  });
+  it('DAY-3 a missed quota clears nothing', () => {
+    const s = freshShift(3);
+    s.demerits = 2; s.quota.done = 0;
+    endShift(s, 'time');
+    expect(s.demerits).toBe(3);
+    expect(s.report?.demeritsCleared).toBe(0);
+  });
+
   it('DAY-1 quota and clock per day', () => {
     for (const d of [1, 2, 3, 6, 9, 20]) {
       const s = freshShift(1, d);

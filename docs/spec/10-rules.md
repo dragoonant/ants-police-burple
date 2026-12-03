@@ -56,7 +56,7 @@ Coordinates: metres, +x east, +y south (screen space). Heading 0 = east, pi/2 = 
 ## 6. Shifts, quota, demerits (DAY)
 - **DAY-1** Day `d` lasts `min(maxSeconds, baseSeconds + secondsPerDay*(d-1))` seconds and asks for `min(maxQuota, baseQuota + quotaPerDay*(d-1))` tickets of the quota kind (OFF-2). `startShift` regenerates the city (CITY-7), places the cruiser at the precinct facing a road with the fuel it had (full on day 1), resets `shiftTime`, `clock`, `quota.done`, `donutsThisShift`, `wantedTimer`, and emits `shiftStart` and a `dispatch` line naming the quota.
 - **DAY-2** The clock counts down during `shift` only. At 0 the shift ends with reason `time`.
-- **DAY-3** Ending a shift (`endShift`): if `quota.done < need`, one demerit `missedQuota`. Score gains `clock * timeBonusPerSecond` (time left) plus `quotaBonus` when the quota was met. The `ShiftReport` is filled and `shiftEnd` fires; phase becomes `shiftEnd`.
+- **DAY-3** Ending a shift (`endShift`): if `quota.done < need`, one demerit `missedQuota`. Score gains `clock * timeBonusPerSecond` (time left) plus `quotaBonus` when the quota was met. Meeting the quota also clears `quotaClearsDemerits` demerits (a commendation; `commendation` event; `ShiftReport.demeritsCleared`). The `ShiftReport` is filled and `shiftEnd` fires; phase becomes `shiftEnd`.
 - **DAY-4** Demerits are cumulative across shifts. Each demerit emits `demerit` with the running total. At `demeritsToFire` the game is over: `fired` event, phase `fired`, and the save is cleared by the client (SAVE-4).
 - **DAY-5** From `shiftEnd` the client moves to `shop` (SHOP-1); `leaveShop` increments `day`, emits nothing, and the client calls `startShift`. Phase `briefing` is the client's pre-shift card; the engine is in `briefing` between `leaveShop` and `startShift`.
 - **DAY-6** Out of fuel ends the shift immediately with reason `fuel` (CAR-6). The cruiser starts the next shift with a full tank (the precinct fills it).
@@ -120,16 +120,19 @@ Engine rulings logged while building M1 (2026-12-02). Ids cite the rule they int
 - RULING: TRF-1 | a civilian about to turn also checks the lane it is turning into | stops them turning into a parked cruiser.
 - RULING: OFF-1 | hitchhikers are skipped by the siren and are ticketed in place when the cruiser is within ticketRange and slow | spec says always stoppable in place.
 - RULING: OFF-2 | in view means within 60 m; offenders spawn 60-110 m away. If no other unlocked kind exists (day 1) no "other" offenders spawn. Alive means loose, stopping or stopped | day 1 has only litterbugs unlocked.
+- RULING: OFF-1 | speeder speed 17 and fleeSpeed 19 (were 19 and 21) | sim 2026-12-02: speeder days were the shifts the autopilot missed most (1/4, 2/9, 1/9); the cruiser's 24 needs a real margin to close on a flier.
 - RULING: OFF-5 | a non-fleeing offender beyond despawnDistance is removed silently and respawned; only a fleeing one emits `fled`; the wanted car never despawns | the quota flow stays fed.
 - RULING: TKT-2 | a stopped offender never flees again | avoids a frustrating loop; fleeing happens only during the talk-down.
 - RULING: TKT-2 / OFF-5 | the pullover meter of a fleeing speeder is held at 0 for the 6 s ignore window, so it cannot be stopped during it; after the window it can be talked down and `fleeing` clears when it becomes `stopping`; a speeder that never flees again stays a normal target | reconciles TKT-2 with OFF-5.
 - RULING: TKT-3 | `pulloverDone` fires when the offender is at rest on the kerb line (within 0.3 m) | spec says at rest.
 - RULING: DAY-7 / TKT-3 | `quota.done` is capped at `need`; extra quota-kind tickets score normally and count as bonus tickets (`quota:false`) | the sim invariant requires done <= need.
 - RULING: APB-1 | the wanted car spawns 60-110 m away on a lane; portrait 0-11; it flees by picking the intersection exit that points away from the cruiser while the cruiser is within 30 m | spec said turns away at intersections.
+- RULING: APB-2 | wanted.speed is 16 (was 20) | sim 2026-12-02: at 20 against the cruiser's 24 the autopilot chased for 100 s without a single ram in most shifts; at 16 a straight chase closes in a few seconds.
 - RULING: APB-3 | a ram needs relative speed >= ramMinRelativeSpeed (4) whatever crashMinSpeed is; a ram or shot on a non-loose wanted car does nothing | disabled car stays disabled.
 - RULING: GUN-2 | bullets pass through non-wanted offenders; they stop at buildings and at the map edge | no rule for them.
 - RULING: INT-4 | after the interrogation ends `state.interrogation` is null | phase is back to shift.
 - RULING: DAY-1 / DAY-6 | the tank is filled at every `startShift`, including day 1 (DAY-6 overrides DAY-1's "fuel it had") | the spec contradicted itself.
+- RULING: DAY-3 | meeting the quota clears quotaClearsDemerits (1) demerits as a commendation; never on a fired shift | sim 2026-12-02: with cumulative demerits and no relief the autopilot was fired by day 6-8 in 5/5 seeds.
 - RULING: DAY-3 | time bonus is `round(clock x timeBonusPerSecond)`, also for a fuel ending; `missedQuota` and `outOfFuel` can both be given in one shift | simplest reading.
 - RULING: DAY-4 | demerits are clamped at 9; fired mid-shift builds the report with reason 'fired', emits `shiftEnd` then `fired`, and awards no time or quota bonus | the final report card needs a report.
 - RULING: DAY-5 | the shop is shown after every shift from day 1 even with nothing affordable | teaches the loop early; the Start button is always available.

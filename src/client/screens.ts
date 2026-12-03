@@ -62,11 +62,12 @@ export class Screens {
     ui.appendChild(this.pauseBtn);
     this.pauseBtn.hidden = true;
   }
+  private lastData: ResultData | undefined;
   get current(): ScreenName { return this.name; }
 
   show(name: ScreenName, data?: ResultData): void {
-    if (name === this.name && name !== 'result') return;
-    this.name = name; this.titleConfirm = false; this.shopMsg = {};
+    if (name === this.name && (name !== 'result' || data === this.lastData)) return;
+    this.name = name; this.lastData = data; this.titleConfirm = false; this.shopMsg = {};
     this.render(data);
   }
   rerender(data?: ResultData): void { this.render(data); }
@@ -181,7 +182,7 @@ export class Screens {
     const c = h('div', 'wide interro');
     c.append(h('div', 'eyebrow', 'Interrogation'), h('h2', '', i.wanted.name.toUpperCase()));
     const row = h('div', 'interro-row');
-    row.append(mugshot(i.wanted.portrait), h('div', 'stack-s', '', [h('p', 'lead', `Wanted for ${i.wanted.crime}.`), h('div', 'kv', '', [h('span', '', 'Time left'), (this.live.time = h('b', '', mmss(i.timeLeft)))])]));
+    row.append(mugshot(i.wanted.portrait), h('div', 'stack-s', '', [h('p', 'lead', `Wanted: ${i.wanted.crime}.`), h('div', 'kv', '', [h('span', '', 'Time left'), (this.live.time = h('b', '', mmss(i.timeLeft)))])]));
     c.append(row);
     const bar = h('div', 'meter'); const fill = h('i'); bar.append(fill); this.live.meter = fill;
     c.append(h('div', 'meter-label', 'Confession'), bar);
@@ -196,7 +197,7 @@ export class Screens {
     const c = h('div', 'wide');
     const ok = d.result === 'confessed';
     c.append(h('div', 'eyebrow', 'Interrogation over'), h('h2', ok ? 'okc' : 'badc', ok ? 'CONFESSION' : 'LAWYERED UP'));
-    row2(c, mugshot(d.wanted.portrait), ok ? `${d.wanted.name} confessed to ${d.wanted.crime}.` : `${d.wanted.name} asked for a lawyer and walked.`);
+    row2(c, mugshot(d.wanted.portrait), ok ? `${d.wanted.name} confessed: ${d.wanted.crime}.` : `${d.wanted.name} asked for a lawyer and walked.`);
     c.append(h('div', 'kv', '', [h('span', '', 'Score'), h('b', '', `+${d.score}`)]), h('div', 'kv', '', [h('span', '', 'Cash'), h('b', '', `+$${d.cash}`)]));
     c.append(btn('CONTINUE PATROL', () => this.api.continuePatrol(), 'primary'));
     return c;
@@ -215,6 +216,8 @@ export class Screens {
     ];
     for (const [k, v] of rows) c.append(h('div', 'kv', '', [h('span', '', k), h('b', '', v)]));
     c.append(h('div', 'kv col', '', [h('span', '', 'Demerits gained'), h('div', 'reasons', r.demeritsGained.length ? '' : 'None', r.demeritsGained.map(d => h('span', 'chip', DEMERIT_TEXT[d] ?? d)))]));
+    if (r.demeritsCleared > 0) c.append(h('div', 'kv', '', [h('span', '', 'Commendation'), h('b', 'okc', `${r.demeritsCleared} demerit${r.demeritsCleared === 1 ? '' : 's'} cleared`)]));
+    c.append(h('div', 'kv', '', [h('span', '', 'Demerits on file'), h('b', '', `${s.demerits} of ${query.hud(s).demeritsMax}`)]));
     const copy = btn('COPY REPORT', () => { void copyText(reportText(r, s)).then(ok => { copy.textContent = ok ? 'COPIED' : 'COPY FAILED'; setTimeout(() => { copy.textContent = 'COPY REPORT'; }, 1600); }); });
     c.append(copy, btn('SPEED SHOP', () => this.api.enterShop(), 'primary'));
     return c;

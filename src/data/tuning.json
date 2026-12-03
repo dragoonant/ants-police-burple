@@ -77,11 +77,11 @@
       "canFlee": false
     },
     "speeder": {
-      "speed": 19,
+      "speed": 17,
       "score": 300,
       "cash": 80,
       "canFlee": true,
-      "fleeSpeed": 21
+      "fleeSpeed": 19
     },
     "hitchhiker": {
       "speed": 0,
@@ -109,7 +109,7 @@
     "firstDay": 3,
     "everyDays": 1,
     "spawnAfterSeconds": 20,
-    "speed": 20,
+    "speed": 16,
     "ramsToDisable": 3,
     "shotsToDisable": 5,
     "ramMinRelativeSpeed": 4,
@@ -146,6 +146,7 @@
     "maxQuota": 10,
     "timeBonusPerSecond": 10,
     "quotaBonus": 500,
+    "quotaClearsDemerits": 1,
     "demeritsToFire": 9,
     "kindsByDay": [
       "litterbug",
@@ -266,6 +267,8 @@
     "vanLengthFactor": 1.2,
     "pickupLengthFactor": 1.1,
     "armorBounceCap": 0.9,
+    "wallScrape": 0.08,
+    "wallGuideRate": 3.0,
     "bulletRadius": 0.3,
     "shotHitSpeedFactor": 0.7,
     "offenderHitSpeedFactor": 0.4,
