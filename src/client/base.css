@@ -1,0 +1,7 @@
+/* Rule 24 (arcade-kb rules.md; tabletop-kb rules.md rule 24, owner 2026-11-04).
+   A long press on a phone never selects text, pops a callout or flashes a highlight.
+   Imported first in the game's stylesheet. Text stays selectable only where someone types. */
+html, body, #root { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+input, textarea, select, [contenteditable='true'] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+img, canvas { -webkit-user-drag: none; }
+button { touch-action: manipulation; }
